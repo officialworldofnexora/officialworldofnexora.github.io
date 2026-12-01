@@ -53,7 +53,7 @@ main{max-width:760px;margin:0 auto;padding:10px 14px 50px}
 .alive{background:#14361f;color:#6be38c}.fell{background:#3a1515;color:var(--red)}.none{background:#2a3344;color:var(--mut)}
 .note{color:var(--mut);font-size:15px;margin-top:8px}
 .mapwrap{position:relative;border-radius:22px;overflow:hidden;border:4px solid var(--line);background:#8fb2c6;aspect-ratio:1080/1350;touch-action:none;cursor:grab}
-.mapin{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0}
+.mapin{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;will-change:transform}
 .mapin img.base{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
 .mapin{--iz:1}
 .sol{position:absolute;height:calc(30px*var(--iz));transform:translate(-50%,-92%);cursor:pointer;user-select:none;filter:drop-shadow(0 calc(1px*var(--iz)) calc(1px*var(--iz)) #0008)}
@@ -110,6 +110,7 @@ table{width:100%;border-collapse:collapse;font-size:17px}th,td{text-align:left;p
 .btn:hover{transform:translateY(-2px)}.kofi{background:#ff5e5b}.disc{background:#5865f2}.mail{background:#2a3344;font-size:17px;word-break:break-all}.ig{background:linear-gradient(90deg,#f58529,#dd2a7b,#8134af)}
 footer a{color:var(--mut)}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:18px}footer b{color:var(--gold)}
+@media(max-width:420px){nav.top{gap:0}nav.top a{padding:8px 9px;font-size:15px}}
 </style>
 </head>
 <body>
@@ -180,8 +181,8 @@ for(const n of Object.keys(NAME)){const pts=SP[n];if(!pts||!pts.length)continue;
  e.innerHTML=`<img src="${n.toLowerCase()}-${n==='PIRATES'?'captain':'footman'}.png" alt=""><b style="background:${n==='PIRATES'?'#c0392b':COL[n]}">⚔ ${v}</b>`;mi.appendChild(e)}
 // pan + zoom
 let z=1,x=0,y=0;const mw=$('mw');
-const apply=()=>{const W=mw.clientWidth,H=mw.clientHeight;x=Math.min(0,Math.max(W-W*z,x));y=Math.min(0,Math.max(H-H*z,y));mi.style.transform=`translate(${x}px,${y}px) scale(${z})`;mi.style.setProperty('--iz',1/z);mi.classList.toggle('far',z<1.8);mi.classList.toggle('near',z>=1.8)};apply();
-const zoomAt=(nz,cx,cy)=>{nz=Math.max(1,Math.min(6,nz));x=cx-(cx-x)*nz/z;y=cy-(cy-y)*nz/z;z=nz;apply()};
+const apply=()=>{const W=mw.clientWidth,H=mw.clientHeight;x=Math.min(0,Math.max(W-W*z,x));y=Math.min(0,Math.max(H-H*z,y));mi.style.width=W*z+'px';mi.style.height=H*z+'px';mi.style.transform=`translate(${x}px,${y}px)`;mi.classList.toggle('far',z<1.8);mi.classList.toggle('near',z>=1.8)};apply();
+const zoomAt=(nz,cx,cy)=>{nz=Math.max(1,Math.min(5,nz));x=cx-(cx-x)*nz/z;y=cy-(cy-y)*nz/z;z=nz;apply()};
 mw.addEventListener('wheel',e=>{e.preventDefault();const r=mw.getBoundingClientRect();zoomAt(z*(e.deltaY<0?1.2:1/1.2),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 const P=new Map();let last=null;
 mw.addEventListener('pointerdown',e=>{mw.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY])});
@@ -190,7 +191,7 @@ mw.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const old=P.
  else if(P.size===2){const [a,b]=[...P.values()],dist=Math.hypot(a[0]-b[0],a[1]-b[1]);if(last){const r=mw.getBoundingClientRect();zoomAt(z*dist/last,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top)}last=dist}});
 const up=e=>{P.delete(e.pointerId);if(P.size<2)last=null};mw.addEventListener('pointerup',up);mw.addEventListener('pointercancel',up);
 $('zi').onclick=()=>zoomAt(z*1.5,mw.clientWidth/2,mw.clientHeight/2);$('zo').onclick=()=>zoomAt(z/1.5,mw.clientWidth/2,mw.clientHeight/2);
-const flyTo=(px,py)=>{const W=mw.clientWidth,H=mw.clientHeight;z=4;x=W/2-px*W*z;y=H/2-py*H*z;mi.style.transition='transform .9s ease';apply();setTimeout(()=>mi.style.transition='',950)};
+const flyTo=(px,py)=>{const W=mw.clientWidth,H=mw.clientHeight;z=4;x=W/2-px*W*z;y=H/2-py*H*z;mi.style.transition='transform .9s ease,width .9s ease,height .9s ease';apply();setTimeout(()=>mi.style.transition='',950)};
 // find your soldier
 const cardHTML=(name,s)=>{const SB=(window.SUBS||{})[name],r=rankOf(name,s),c=s.n==='PIRATES'?'#c0392b':COL[s.n],unit=r==='king'?(s.n==='PIRATES'?'Captain':'King'):(s.n==='PIRATES'&&!(s.u&&s.u!=='footman')?'Deckhand':(UNIT[s.u||'footman']||'Footman'));
  const rk=s.n==='PIRATES'&&r==='king'?['CPT','Captain']:RANK[r];
