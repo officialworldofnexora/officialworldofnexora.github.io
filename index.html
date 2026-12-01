@@ -102,6 +102,8 @@ table{width:100%;border-collapse:collapse;font-size:17px}th,td{text-align:left;p
 .nat .nums div{font-size:13px;color:var(--mut);font-weight:600;letter-spacing:.5px}.nat .nums b{display:block;font-size:26px;color:#fff;line-height:1.1}
 .nat .bar{height:8px;border-radius:6px;background:#0007;margin-top:12px;overflow:hidden}.nat .bar i{display:block;height:100%;background:var(--c);border-radius:6px}
 .nat .kg{margin-top:9px;font-size:14px;color:#dfe5ec}.nat .kg b{color:var(--gold)}
+.back{display:block;margin:2px auto 0;font:inherit;font-weight:700;font-size:17px;padding:10px 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer}
+.back:hover{border-color:var(--gold)}
 .tab{display:none}.tab.on{display:block}
 .empty{color:var(--mut);text-align:center;padding:30px 10px}
 .sup{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px;margin:12px 0;text-align:center}
@@ -123,7 +125,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:18px}footer b{c
  <form class="search" id="f"><input id="q" placeholder="@yourname" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Check</button></form>
  <div class="result" id="r"></div>
  <div class="mapwrap" id="mw"><div class="mapin" id="mi"><img class="base" src="map-s2.png" alt="The map of Nexora, Season 2" draggable="false"></div>
-  <div class="zoom"><button id="zi">+</button><button id="zo">−</button></div></div>
+  <div class="zoom"><button id="zi">+</button><button id="zo">−</button><button id="zr" title="Whole map">🗺</button></div></div>
  <div class="cap">Drag and zoom the map · every soldier is a real player · towns are secret (fog of war)</div>
 </section>
 
@@ -192,6 +194,11 @@ mw.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const old=P.
 const up=e=>{P.delete(e.pointerId);if(P.size<2)last=null};mw.addEventListener('pointerup',up);mw.addEventListener('pointercancel',up);
 $('zi').onclick=()=>zoomAt(z*1.5,mw.clientWidth/2,mw.clientHeight/2);$('zo').onclick=()=>zoomAt(z/1.5,mw.clientWidth/2,mw.clientHeight/2);
 const flyTo=(px,py)=>{const W=mw.clientWidth,H=mw.clientHeight;z=4;x=W/2-px*W*z;y=H/2-py*H*z;mi.style.transition='transform .9s ease,width .9s ease,height .9s ease';apply();setTimeout(()=>mi.style.transition='',950)};
+// back: whole map, no card
+const resetView=()=>{document.querySelectorAll('.sol.me').forEach(d=>d.classList.remove('me'));document.querySelectorAll('.tag').forEach(t=>t.remove());
+ $('r').style.display='none';$('q').value='';z=1;x=0;y=0;mi.style.transition='transform .6s ease,width .6s ease,height .6s ease';apply();setTimeout(()=>mi.style.transition='',650)};
+$('zr').onclick=()=>{if(history.state&&history.state.u)history.back();else resetView()};
+addEventListener('popstate',e=>{if(!(e.state&&e.state.u))resetView()});
 // find your soldier
 const cardHTML=(name,s)=>{const SB=(window.SUBS||{})[name],r=rankOf(name,s),c=s.n==='PIRATES'?'#c0392b':COL[s.n],unit=r==='king'?(s.n==='PIRATES'?'Captain':'King'):(s.n==='PIRATES'&&!(s.u&&s.u!=='footman')?'Deckhand':(UNIT[s.u||'footman']||'Footman'));
  const rk=s.n==='PIRATES'&&r==='king'?['CPT','Captain']:RANK[r];
@@ -213,7 +220,8 @@ mi.addEventListener('click',e=>{const u=e.target.dataset&&e.target.dataset.u;if(
 $('f').onsubmit=e=>{e.preventDefault();const name=$('q').value.trim().replace(/^@/,'').toLowerCase();const box=$('r');if(!name){box.style.display='none';return}
  document.querySelectorAll('.sol.me').forEach(d=>d.classList.remove('me'));document.querySelectorAll('.tag').forEach(t=>t.remove());
  const s=S2[name];const SB=(window.SUBS||{})[name];
- if(s){box.className='result';box.innerHTML=cardHTML(name,s);
+ if(s){box.className='result';box.innerHTML=cardHTML(name,s)+'<button class="back" type="button">← Back to the map</button>';box.querySelector('.back').onclick=()=>$('zr').onclick();
+  if(!(history.state&&history.state.u===name))history.pushState({u:name},'','?u='+encodeURIComponent(name));
   const d=dots[name];if(d){d.classList.add('me');const t=document.createElement('div');t.className='tag';t.textContent='@'+name;t.style.left=d.style.left;t.style.top=d.style.top;mi.appendChild(t);flyTo(parseFloat(d.style.left)/100,parseFloat(d.style.top)/100)}}
  else{box.className='result plain';box.innerHTML=`<div class="who">@${esc(name)}</div><span class="badge none">NOT ENLISTED YET</span><div class="note">${ST.day?'Comment your nation under today\'s video to join the war.':'Season 2 has started. Comment a nation under our latest video to join.'}</div>`}
  box.style.display='block'};
