@@ -90,7 +90,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:18px}footer b{c
 </style>
 </head>
 <body>
-<nav class="top"><a data-t="map" class="on">Map</a><a data-t="news">News</a><a data-t="nations">Nations</a><a data-t="fallen">Fallen</a><a href="rules.html">Rules</a><a data-t="support">Support</a></nav>
+<nav class="top"><a data-t="map" class="on">Map</a><a data-t="news">News</a><a data-t="nations">Nations</a><a href="rules.html">Rules</a><a data-t="support">Support</a></nav>
 <header><div class="logo">NEXORA</div><h1 id="h1">Soldier Check</h1><div class="sub" id="sub">Are you still alive? Type your Instagram name.</div></header>
 <main>
 <div class="tick" id="tick"><div></div></div>
@@ -105,7 +105,6 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:18px}footer b{c
 
 <section class="tab" id="t-news"></section>
 <section class="tab" id="t-nations"></section>
-<section class="tab" id="t-fallen"></section>
 <section class="tab" id="t-support">
  <div class="sup">
   <div class="big">☕</div>
@@ -201,7 +200,7 @@ const rows=Object.keys(NAME).map(n=>{const v=ST.nations[n]||{s:0,t:0,king:''};re
 $('t-nations').innerHTML=`<div class="card"><table><tr><th>Nation</th><th>Soldiers</th><th>Towns</th><th>King</th></tr>`+rows.map(([n,v])=>`<tr><td><span class="sw" style="background:${COL[n]}"></span><b>${NAME[n]}</b></td><td>${v.s}</td><td>${n==='PIRATES'?'Skull Cove':v.t}</td><td>${v.king?'♛ @'+esc(v.king):(n==='PIRATES'?'no king':'<span style="color:var(--mut)">day 5</span>')}</td></tr>`).join('')+`</table></div><div class="note" style="text-align:center">Soldier numbers are the official count of the last video.</div>`;
 // fallen
 const fl=Object.entries(S2).filter(([u,s])=>s.s==='fell').sort((a,b)=>b[1].d-a[1].d);
-$('t-fallen').innerHTML=fl.length?'<div class="card"><table><tr><th>Soldier</th><th>Nation</th><th>Fell on</th></tr>'+fl.map(([u,s])=>`<tr><td>@${esc(u)}</td><td style="color:${COL[s.n]}">${NAME[s.n]||s.n}</td><td>Day ${esc(s.d)}</td></tr>`).join('')+'</table></div>':'<div class="empty">Nobody has fallen yet. The war begins on day 7.</div>';
+if($('t-fallen'))$('t-fallen').innerHTML=fl.length?'<div class="card"><table><tr><th>Soldier</th><th>Nation</th><th>Fell on</th></tr>'+fl.map(([u,s])=>`<tr><td>@${esc(u)}</td><td style="color:${COL[s.n]}">${NAME[s.n]||s.n}</td><td>Day ${esc(s.d)}</td></tr>`).join('')+'</table></div>':'<div class="empty">Nobody has fallen yet. The war begins on day 7.</div>';
 </script>
 </body>
 </html>
