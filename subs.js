@@ -1,2 +1,2 @@
-// Ko-fi supporters: instagram name (lowercase) -> KNIGHT | LORD | LEGEND
+// Ko-fi supporters: instagram name (lowercase) -> GUARDIAN | LORD | LEGEND
 window.SUBS={};
