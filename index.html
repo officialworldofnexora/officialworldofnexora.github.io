@@ -56,7 +56,7 @@ main{max-width:760px;margin:0 auto;padding:10px 14px 50px}
 .mapin{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0}
 .mapin img.base{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
 .mapin{--iz:1}
-.sol{position:absolute;height:calc(30px*var(--iz));transform:translate(-50%,-92%);pointer-events:none;user-select:none;filter:drop-shadow(0 calc(1px*var(--iz)) calc(1px*var(--iz)) #0008)}
+.sol{position:absolute;height:calc(30px*var(--iz));transform:translate(-50%,-92%);cursor:pointer;user-select:none;filter:drop-shadow(0 calc(1px*var(--iz)) calc(1px*var(--iz)) #0008)}
 .sol.fell{filter:grayscale(1) brightness(.6);opacity:.7}
 .sol.me{height:calc(64px*var(--iz));z-index:4;filter:drop-shadow(0 0 calc(6px*var(--iz)) var(--gold)) drop-shadow(0 0 calc(3px*var(--iz)) #fff);animation:bob .8s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translate(-50%,-102%)}}
@@ -64,7 +64,9 @@ main{max-width:760px;margin:0 auto;padding:10px 14px 50px}
 .army{position:absolute;transform:translate(-50%,-80%) scale(var(--iz));transform-origin:50% 80%;display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:3}
 .army img{height:70px;filter:drop-shadow(0 2px 3px #000a)}
 .army b{margin-top:-6px;font-size:17px;padding:2px 10px;border-radius:10px;color:#fff;border:2px solid #fff;box-shadow:0 2px 6px #0008}
-.far .sol,.far .tag{display:none}.near .army{display:none}
+.far .sol,.far .tag{display:none}
+.tip{position:fixed;z-index:50;pointer-events:none;transform-origin:0 0;transform:scale(.5);display:none}
+.tip .fut{margin:0;animation:none}.near .army{display:none}
 .dot{position:absolute;width:calc(10px*var(--iz));height:calc(10px*var(--iz));margin:calc(-5px*var(--iz)) 0 0 calc(-5px*var(--iz));border-radius:50%;border:calc(1px*var(--iz)) solid rgba(0,0,0,.55)}
 .dot.fell{background:#555!important}
 .dot.me{width:calc(16px*var(--iz));height:calc(16px*var(--iz));margin:calc(-8px*var(--iz)) 0 0 calc(-8px*var(--iz));border:calc(3px*var(--iz)) solid #fff;box-shadow:0 0 0 calc(4px*var(--iz)) var(--gold),0 0 calc(22px*var(--iz)) var(--gold);z-index:3;animation:pl 1s ease-in-out infinite alternate}
@@ -166,18 +168,27 @@ const up=e=>{P.delete(e.pointerId);if(P.size<2)last=null};mw.addEventListener('p
 $('zi').onclick=()=>zoomAt(z*1.5,mw.clientWidth/2,mw.clientHeight/2);$('zo').onclick=()=>zoomAt(z/1.5,mw.clientWidth/2,mw.clientHeight/2);
 const flyTo=(px,py)=>{const W=mw.clientWidth,H=mw.clientHeight;z=4;x=W/2-px*W*z;y=H/2-py*H*z;mi.style.transition='transform .9s ease';apply();setTimeout(()=>mi.style.transition='',950)};
 // find your soldier
-$('f').onsubmit=e=>{e.preventDefault();const name=$('q').value.trim().replace(/^@/,'').toLowerCase();const box=$('r');if(!name){box.style.display='none';return}
- document.querySelectorAll('.sol.me').forEach(d=>d.classList.remove('me'));document.querySelectorAll('.tag').forEach(t=>t.remove());
- const s=S2[name];const SB=(window.SUBS||{})[name];
- if(s){const r=rankOf(name,s),c=s.n==='PIRATES'?'#c0392b':COL[s.n],unit=r==='king'?(s.n==='PIRATES'?'Captain':'King'):(s.n==='PIRATES'&&!(s.u&&s.u!=='footman')?'Deckhand':(UNIT[s.u||'footman']||'Footman'));
-  const rk=s.n==='PIRATES'&&r==='king'?['CPT','Captain']:RANK[r];
-  box.className='result';box.innerHTML=`<div class="fut ${SB||''}" style="--c:${c}"><div class="in">
+const cardHTML=(name,s)=>{const SB=(window.SUBS||{})[name],r=rankOf(name,s),c=s.n==='PIRATES'?'#c0392b':COL[s.n],unit=r==='king'?(s.n==='PIRATES'?'Captain':'King'):(s.n==='PIRATES'&&!(s.u&&s.u!=='footman')?'Deckhand':(UNIT[s.u||'footman']||'Footman'));
+ const rk=s.n==='PIRATES'&&r==='king'?['CPT','Captain']:RANK[r];
+ return `<div class="fut ${SB||''}" style="--c:${c}"><div class="in">
    <div class="rk"><b>${rk[0]}</b><span>${esc(rk[1].toUpperCase())}</span></div><div class="nt">${esc((NAME[s.n]||s.n).toUpperCase())}</div>${SB?`<div class="sub"><img src="scudo-${SB.toLowerCase()}.png" alt=""><span>${SB}</span></div>`:''}
    <img class="pic" src="${imgOf(name,s)}" alt="">
    <div class="nm">@${esc(name)}</div><div class="ln"></div>
    <div class="st"><span><b>${esc(unit)}</b></span><span><b>${s.s==='alive'?'ALIVE':'FELL'}</b></span>
    <span><b>D${esc(s.day||1)}</b>joined</span><span><b>${(ST.nations[s.n]||{}).s||0}</b>allies</span></div>
-   ${s.s==='fell'?`<div class="dead">FELL · DAY ${esc(s.d)}</div>`:''}</div></div>`;
+   ${s.s==='fell'?`<div class="dead">FELL · DAY ${esc(s.d)}</div>`:''}</div></div>`};
+// hover (or tap) a soldier: small preview of his card; click opens the full card
+const tip=document.createElement('div');tip.className='tip';document.body.appendChild(tip);
+for(const [u,d] of Object.entries(dots))d.dataset.u=u;
+mi.addEventListener('pointerover',e=>{const u=e.target.dataset&&e.target.dataset.u;if(!u||e.pointerType==='touch')return;tip.innerHTML=cardHTML(u,S2[u]);tip.style.display='block'});
+mi.addEventListener('pointermove',e=>{if(tip.style.display!=='block')return;const W=innerWidth,x=e.clientX+16,y=e.clientY+16;tip.style.left=Math.min(x,W-150)+'px';tip.style.top=Math.min(y,innerHeight-210)+'px'});
+mi.addEventListener('pointerout',e=>{if(e.target.dataset&&e.target.dataset.u)tip.style.display='none'});
+let downAt=null;mi.addEventListener('pointerdown',e=>downAt=[e.clientX,e.clientY]);
+mi.addEventListener('click',e=>{const u=e.target.dataset&&e.target.dataset.u;if(!u||!downAt||Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>6)return;tip.style.display='none';$('q').value=u;$('f').requestSubmit();$('r').scrollIntoView({behavior:'smooth',block:'start'})});
+$('f').onsubmit=e=>{e.preventDefault();const name=$('q').value.trim().replace(/^@/,'').toLowerCase();const box=$('r');if(!name){box.style.display='none';return}
+ document.querySelectorAll('.sol.me').forEach(d=>d.classList.remove('me'));document.querySelectorAll('.tag').forEach(t=>t.remove());
+ const s=S2[name];const SB=(window.SUBS||{})[name];
+ if(s){box.className='result';box.innerHTML=cardHTML(name,s);
   const d=dots[name];if(d){d.classList.add('me');const t=document.createElement('div');t.className='tag';t.textContent='@'+name;t.style.left=d.style.left;t.style.top=d.style.top;mi.appendChild(t);flyTo(parseFloat(d.style.left)/100,parseFloat(d.style.top)/100)}}
  else{box.className='result plain';box.innerHTML=`<div class="who">@${esc(name)}</div><span class="badge none">NOT ENLISTED YET</span><div class="note">${ST.day?'Comment your nation under today\'s video to join the war.':'Season 2 has started. Comment a nation under our latest video to join.'}</div>`}
  box.style.display='block'};
