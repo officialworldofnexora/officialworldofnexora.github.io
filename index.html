@@ -24,15 +24,41 @@ main{max-width:760px;margin:0 auto;padding:10px 14px 50px}
 .search input{flex:1;min-width:0;font:inherit;font-size:19px;padding:13px 16px;border-radius:16px;border:3px solid #2a3344;background:#0b0f15;color:var(--txt);outline:none}
 .search input:focus{border-color:var(--gold)}
 .search button{font:inherit;font-size:19px;font-weight:700;padding:0 20px;border-radius:16px;border:0;background:var(--gold);color:var(--ink);cursor:pointer}
-.result{display:none;background:var(--card);border:4px solid var(--gold);border-radius:22px;padding:18px 20px;margin-bottom:14px}
+.result{display:none;margin-bottom:14px}
+.result.plain{background:var(--card);border:4px solid var(--gold);border-radius:22px;padding:18px 20px}
+.fut{--c:#4f9dff;position:relative;width:280px;margin:4px auto 8px;aspect-ratio:280/400;border-radius:22px 22px 60px 60px/22px 22px 40px 40px;padding:4px;
+ background:linear-gradient(160deg,#fff6c9,var(--gold) 30%,#b8860b 70%,#ffe680);box-shadow:0 10px 30px #000a,0 0 40px color-mix(in srgb,var(--c) 40%,transparent);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}}
+.fut .in{position:relative;height:100%;border-radius:19px 19px 56px 56px/19px 19px 37px 37px;overflow:hidden;
+ background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--c) 75%,#fff) 0,var(--c) 38%,color-mix(in srgb,var(--c) 35%,#000) 100%);display:flex;flex-direction:column;align-items:center}
+.fut .in::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#fff1 0 2px,transparent 2px 14px)}
+.fut .rk{position:absolute;left:16px;top:14px;text-align:center;line-height:1;color:#fff;text-shadow:0 2px 3px #0008;z-index:2}
+.fut .rk b{display:block;font-size:30px}.fut .rk span{font-size:13px;font-weight:700;letter-spacing:1px}
+.fut .nt{position:absolute;right:14px;top:16px;font-size:13px;font-weight:700;color:#fff;background:#0005;padding:3px 9px;border-radius:9px;z-index:2;letter-spacing:1px}
+.fut .pic{height:58%;margin-top:30px;z-index:1;filter:drop-shadow(0 6px 8px #0009)}
+.fut .nm{z-index:1;margin-top:2px;font-size:22px;font-weight:700;color:#fff;text-shadow:0 2px 4px #000a;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fut .ln{z-index:1;width:70%;height:2px;background:#fff6;margin:5px 0}
+.fut .st{z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;color:#fff;font-size:14px;font-weight:600;text-shadow:0 1px 2px #0008}
+.fut .st b{font-size:16px;margin-right:5px}
+.fut .dead{position:absolute;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:3;color:var(--red);font-size:30px;font-weight:700;transform:rotate(-12deg);text-shadow:0 2px 6px #000}
 .who{font-size:26px;font-weight:700;word-break:break-all}
 .badge{display:inline-block;font-weight:700;font-size:20px;padding:5px 14px;border-radius:12px;margin-top:8px}
 .alive{background:#14361f;color:#6be38c}.fell{background:#3a1515;color:var(--red)}.none{background:#2a3344;color:var(--mut)}
 .note{color:var(--mut);font-size:15px;margin-top:8px}
 .mapwrap{position:relative;border-radius:22px;overflow:hidden;border:4px solid var(--line);background:#8fb2c6;aspect-ratio:1080/1350;touch-action:none;cursor:grab}
 .mapin{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0}
-.mapin img{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
-.mapin{--iz:1}.dot{position:absolute;width:calc(10px*var(--iz));height:calc(10px*var(--iz));margin:calc(-5px*var(--iz)) 0 0 calc(-5px*var(--iz));border-radius:50%;border:calc(1px*var(--iz)) solid rgba(0,0,0,.55)}
+.mapin img.base{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.mapin{--iz:1}
+.sol{position:absolute;height:calc(30px*var(--iz));transform:translate(-50%,-92%);pointer-events:none;user-select:none;filter:drop-shadow(0 calc(1px*var(--iz)) calc(1px*var(--iz)) #0008)}
+.sol.fell{filter:grayscale(1) brightness(.6);opacity:.7}
+.sol.me{height:calc(64px*var(--iz));z-index:4;filter:drop-shadow(0 0 calc(6px*var(--iz)) var(--gold)) drop-shadow(0 0 calc(3px*var(--iz)) #fff);animation:bob .8s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translate(-50%,-102%)}}
+.tag{position:absolute;transform:translate(-50%,calc(-100% - 66px*var(--iz))) scale(var(--iz));transform-origin:50% 100%;background:var(--gold);color:var(--ink);font-weight:700;font-size:14px;padding:2px 9px;border-radius:9px;white-space:nowrap;z-index:5}
+.army{position:absolute;transform:translate(-50%,-80%) scale(var(--iz));transform-origin:50% 80%;display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:3}
+.army img{height:70px;filter:drop-shadow(0 2px 3px #000a)}
+.army b{margin-top:-6px;font-size:17px;padding:2px 10px;border-radius:10px;color:#fff;border:2px solid #fff;box-shadow:0 2px 6px #0008}
+.far .sol,.far .tag{display:none}.near .army{display:none}
+.dot{position:absolute;width:calc(10px*var(--iz));height:calc(10px*var(--iz));margin:calc(-5px*var(--iz)) 0 0 calc(-5px*var(--iz));border-radius:50%;border:calc(1px*var(--iz)) solid rgba(0,0,0,.55)}
 .dot.fell{background:#555!important}
 .dot.me{width:calc(16px*var(--iz));height:calc(16px*var(--iz));margin:calc(-8px*var(--iz)) 0 0 calc(-8px*var(--iz));border:calc(3px*var(--iz)) solid #fff;box-shadow:0 0 0 calc(4px*var(--iz)) var(--gold),0 0 calc(22px*var(--iz)) var(--gold);z-index:3;animation:pl 1s ease-in-out infinite alternate}
 @keyframes pl{to{transform:scale(1.35)}}
@@ -58,9 +84,9 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:18px}footer b{c
 <section class="tab on" id="t-map">
  <form class="search" id="f"><input id="q" placeholder="@yourname" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Check</button></form>
  <div class="result" id="r"></div>
- <div class="mapwrap" id="mw"><div class="mapin" id="mi"><img src="map-s2.png" alt="The map of Nexora, Season 2" draggable="false"></div>
+ <div class="mapwrap" id="mw"><div class="mapin" id="mi"><img class="base" src="map-s2.png" alt="The map of Nexora, Season 2" draggable="false"></div>
   <div class="zoom"><button id="zi">+</button><button id="zo">−</button></div></div>
- <div class="cap">Drag and zoom the map · every dot is a real player · towns are secret (fog of war)</div>
+ <div class="cap">Drag and zoom the map · every soldier is a real player · towns are secret (fog of war)</div>
 </section>
 
 <section class="tab" id="t-news"></section>
@@ -86,12 +112,22 @@ $('upd').textContent=ST.day?`Updated: Day ${ST.day}`:'Season 2 starts on 1 Decem
 // dots: every soldier gets a stable spot in his nation's land (hash of the name)
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 const mi=$('mi'),dots={};
+const KINGS={};for(const [n,v] of Object.entries(ST.nations||{}))if(v.king)KINGS[v.king.toLowerCase()]=n;
+const UNIT={footman:'Footman',archer:'Archer',knight:'Knight',musketeer:'Musketeer'};
+const RANK={king:['KNG','King'],commander:['CMD','Commander'],captain:['CPT','Captain'],soldier:['SLD','Soldier']};
+const rankOf=(u,s)=>KINGS[u]===s.n?'king':(s.r||'soldier');
+const imgOf=(u,s)=>{const r=rankOf(u,s);let k=r==='king'?'king':(s.u||'footman');
+ if(s.n==='PIRATES')k={footman:'deckhand',king:'captain',knight:'deckhand',archer:'deckhand'}[k]||k;return ''+s.n.toLowerCase()+'-'+k+'.png'};
 for(const [u,s] of Object.entries(S2)){const pts=SP[s.n];if(!pts)continue;const p=pts[hash(u)%pts.length];
- const d=document.createElement('div');d.className='dot'+(s.s==='fell'?' fell':'');d.style.left=p[0]*100+'%';d.style.top=p[1]*100+'%';d.style.background=COL[s.n];mi.appendChild(d);dots[u]=d}
-for(const [n,c] of Object.entries(CAPITAL)){const k=(ST.nations[n]||{}).king;if(!k)continue;const e=document.createElement('div');e.className='king';e.style.left=c[0]*100+'%';e.style.top=c[1]*100+'%';e.textContent='♛ @'+k;mi.appendChild(e)}
+ const d=document.createElement('img');d.className='sol'+(s.s==='fell'?' fell':'');d.src=imgOf(u,s);d.loading='lazy';d.alt='';d.style.left=p[0]*100+'%';d.style.top=p[1]*100+'%';mi.appendChild(d);dots[u]=d}
+// far view: one army per nation, with its number
+for(const n of Object.keys(NAME)){const pts=SP[n];if(!pts||!pts.length)continue;
+ const cx=pts.reduce((a,p)=>a+p[0],0)/pts.length,cy=pts.reduce((a,p)=>a+p[1],0)/pts.length,v=(ST.nations[n]||{}).s||0;
+ const e=document.createElement('div');e.className='army';e.style.left=cx*100+'%';e.style.top=cy*100+'%';
+ e.innerHTML=`<img src="${n.toLowerCase()}-${n==='PIRATES'?'captain':'footman'}.png" alt=""><b style="background:${n==='PIRATES'?'#c0392b':COL[n]}">⚔ ${v}</b>`;mi.appendChild(e)}
 // pan + zoom
 let z=1,x=0,y=0;const mw=$('mw');
-const apply=()=>{const W=mw.clientWidth,H=mw.clientHeight;x=Math.min(0,Math.max(W-W*z,x));y=Math.min(0,Math.max(H-H*z,y));mi.style.transform=`translate(${x}px,${y}px) scale(${z})`;mi.style.setProperty('--iz',1/z)};
+const apply=()=>{const W=mw.clientWidth,H=mw.clientHeight;x=Math.min(0,Math.max(W-W*z,x));y=Math.min(0,Math.max(H-H*z,y));mi.style.transform=`translate(${x}px,${y}px) scale(${z})`;mi.style.setProperty('--iz',1/z);mi.classList.toggle('far',z<1.8);mi.classList.toggle('near',z>=1.8)};apply();
 const zoomAt=(nz,cx,cy)=>{nz=Math.max(1,Math.min(6,nz));x=cx-(cx-x)*nz/z;y=cy-(cy-y)*nz/z;z=nz;apply()};
 mw.addEventListener('wheel',e=>{e.preventDefault();const r=mw.getBoundingClientRect();zoomAt(z*(e.deltaY<0?1.2:1/1.2),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 const P=new Map();let last=null;
@@ -104,12 +140,20 @@ $('zi').onclick=()=>zoomAt(z*1.5,mw.clientWidth/2,mw.clientHeight/2);$('zo').onc
 const flyTo=(px,py)=>{const W=mw.clientWidth,H=mw.clientHeight;z=4;x=W/2-px*W*z;y=H/2-py*H*z;mi.style.transition='transform .9s ease';apply();setTimeout(()=>mi.style.transition='',950)};
 // find your soldier
 $('f').onsubmit=e=>{e.preventDefault();const name=$('q').value.trim().replace(/^@/,'').toLowerCase();const box=$('r');if(!name){box.style.display='none';return}
- document.querySelectorAll('.dot.me').forEach(d=>d.classList.remove('me'));
- const s=S2[name];let h=`<div class="who">@${esc(name)}</div>`;
- if(s){h+=`<div style="color:${COL[s.n]==='#222'?'#ff5a4a':COL[s.n]};font-weight:700;font-size:22px;margin-top:4px">${esc(NAME[s.n]||s.n)}</div>`+(s.s==='alive'?`<span class="badge alive">ALIVE</span>`:`<span class="badge fell">FELL ON DAY ${esc(s.d)}</span>`);
-  const d=dots[name];if(d){d.classList.add('me');flyTo(parseFloat(d.style.left)/100,parseFloat(d.style.top)/100)}}
- else h+=`<span class="badge none">NOT ENLISTED YET</span><div class="note">${ST.day?'Comment your nation under today\'s video to join the war.':'Season 2 starts on 1 December. Comment a nation under our videos to join.'}</div>`;
- box.innerHTML=h;box.style.display='block'};
+ document.querySelectorAll('.sol.me').forEach(d=>d.classList.remove('me'));document.querySelectorAll('.tag').forEach(t=>t.remove());
+ const s=S2[name];
+ if(s){const r=rankOf(name,s),c=s.n==='PIRATES'?'#c0392b':COL[s.n],unit=r==='king'?(s.n==='PIRATES'?'Captain':'King'):(s.n==='PIRATES'&&!(s.u&&s.u!=='footman')?'Deckhand':(UNIT[s.u||'footman']||'Footman'));
+  const rk=s.n==='PIRATES'&&r==='king'?['CPT','Captain']:RANK[r];
+  box.className='result';box.innerHTML=`<div class="fut" style="--c:${c}"><div class="in">
+   <div class="rk"><b>${rk[0]}</b><span>${esc(rk[1].toUpperCase())}</span></div><div class="nt">${esc((NAME[s.n]||s.n).toUpperCase())}</div>
+   <img class="pic" src="${imgOf(name,s)}" alt="">
+   <div class="nm">@${esc(name)}</div><div class="ln"></div>
+   <div class="st"><span><b>${esc(unit)}</b></span><span><b>${s.s==='alive'?'ALIVE':'FELL'}</b></span>
+   <span><b>D${esc(s.day||1)}</b>joined</span><span><b>${(ST.nations[s.n]||{}).s||0}</b>allies</span></div>
+   ${s.s==='fell'?`<div class="dead">FELL · DAY ${esc(s.d)}</div>`:''}</div></div>`;
+  const d=dots[name];if(d){d.classList.add('me');const t=document.createElement('div');t.className='tag';t.textContent='@'+name;t.style.left=d.style.left;t.style.top=d.style.top;mi.appendChild(t);flyTo(parseFloat(d.style.left)/100,parseFloat(d.style.top)/100)}}
+ else{box.className='result plain';box.innerHTML=`<div class="who">@${esc(name)}</div><span class="badge none">NOT ENLISTED YET</span><div class="note">${ST.day?'Comment your nation under today\'s video to join the war.':'Season 2 has started. Comment a nation under our latest video to join.'}</div>`}
+ box.style.display='block'};
 const tb=new URLSearchParams(location.search).get('tab');if(tb){const a=document.querySelector(`nav a[data-t="${tb}"]`);if(a)a.click()}
 const u=new URLSearchParams(location.search).get('u');if(u){$('q').value=u;$('f').requestSubmit()}
 // news
