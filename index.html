@@ -79,6 +79,18 @@ main{max-width:760px;margin:0 auto;padding:10px 14px 50px}
 .card .d{color:var(--gold);font-weight:700;font-size:14px}.card h3{margin:2px 0 4px;font-size:20px}.card p{margin:0;color:#cfd6df}
 table{width:100%;border-collapse:collapse;font-size:17px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600;font-size:14px}
 .sw{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px}
+.hero{position:relative;border-radius:24px;overflow:hidden;border:3px solid var(--gold);margin:12px 0 22px;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;
+ background:linear-gradient(180deg,#0e121700 0,#0e1217cc 55%,#0e1217 100%),url(map-s2.png) center 35%/cover}
+.hero .lbl{position:absolute;top:16px;left:16px;background:var(--red);color:#fff;font-weight:700;font-size:13px;letter-spacing:2px;padding:4px 10px;border-radius:8px}
+.hero .who{position:absolute;top:8px;right:14px;height:150px;filter:drop-shadow(0 6px 8px #000a)}
+.hero .d{color:var(--gold);font-weight:700}.hero h2{margin:4px 0 8px;font-size:30px;line-height:1.1}.hero p{margin:0;color:#dfe5ec;font-size:17px;line-height:1.45}
+.tl2{position:relative;margin-left:10px;padding-left:28px;border-left:3px solid var(--line)}
+.ni{position:relative;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px 14px 16px;margin:0 0 14px;display:flex;gap:14px;align-items:flex-start}
+.ni::before{content:"";position:absolute;left:-39px;top:20px;width:16px;height:16px;border-radius:50%;background:var(--c,var(--gold));border:4px solid var(--ink)}
+.ni .em{width:54px;height:54px;flex:none;border-radius:14px;background:#0e1217;display:flex;align-items:center;justify-content:center;font-size:28px}
+.ni img{width:54px;flex:none;filter:drop-shadow(0 3px 4px #0009)}
+.ni .d{color:var(--mut);font-weight:700;font-size:13px;letter-spacing:1px}.ni h3{margin:2px 0 4px;font-size:19px}.ni p{margin:0;color:#cfd6df;font-size:15px;line-height:1.45}
+.kt{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1.5px;padding:2px 7px;border-radius:6px;margin-left:6px;color:var(--ink);background:var(--c,var(--gold))}
 .tab{display:none}.tab.on{display:block}
 .empty{color:var(--mut);text-align:center;padding:30px 10px}
 .sup{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px;margin:12px 0;text-align:center}
@@ -194,7 +206,13 @@ $('f').onsubmit=e=>{e.preventDefault();const name=$('q').value.trim().replace(/^
 const tb=new URLSearchParams(location.search).get('tab');if(tb){const a=document.querySelector(`nav a[data-t="${tb}"]`);if(a)a.click()}
 const u=new URLSearchParams(location.search).get('u');if(u){$('q').value=u;$('f').requestSubmit()}
 // news
-$('t-news').innerHTML=NEWS.length?NEWS.map(n=>`<div class="card"><div class="d">${esc(n.d)}</div><h3>${esc(n.t)}</h3><p>${esc(n.x)}</p></div>`).join(''):'<div class="empty">No news yet.</div>';
+const KC={WAR:'#ff5a4a',BUILD:'#6be38c',KING:'#ffd23f',ALLIANCE:'#7cc6ff',FALLEN:'#9aa6b5',SEASON:'#ffd23f'};
+const nIcon=n=>n?`${n.toLowerCase()}-${n==='PIRATES'?'captain':'footman'}.png`:'';
+const EMO={SEASON:'📜',WAR:'⚔️',BUILD:'🏰',KING:'👑',ALLIANCE:'🤝',FALLEN:'🪦'};
+$('t-news').innerHTML=NEWS.length?(()=>{const [h,...rest]=NEWS,hc=h.n?(h.n==='PIRATES'?'#c0392b':COL[h.n]):KC[h.k]||'#ffd23f';
+ return `<div class="hero" style="border-color:${hc}"><div class="lbl">LATEST</div>${h.n?`<img class="who" src="${nIcon(h.n)}" alt="">`:''}<div class="d">${esc(h.d)}${h.k?`<span class="kt" style="--c:${KC[h.k]||'#ffd23f'}">${esc(h.k)}</span>`:''}</div><h2>${esc(h.t)}</h2><p>${esc(h.x)}</p></div>`+
+ (rest.length?'<div class="tl2">'+rest.map(n=>{const c=n.n?(n.n==='PIRATES'?'#c0392b':COL[n.n]):KC[n.k]||'#ffd23f';
+  return `<div class="ni" style="--c:${c}">${n.n?`<img src="${nIcon(n.n)}" alt="">`:`<span class="em">${EMO[n.k]||'📜'}</span>`}<div><div class="d">${esc(n.d)}${n.k?`<span class="kt" style="--c:${KC[n.k]||'#ffd23f'}">${esc(n.k)}</span>`:''}</div><h3>${esc(n.t)}</h3><p>${esc(n.x)}</p></div></div>`}).join('')+'</div>':'')})():'<div class="empty">No news yet.</div>';
 // nations
 const rows=Object.keys(NAME).map(n=>{const v=ST.nations[n]||{s:0,t:0,king:''};return [n,v]}).sort((a,b)=>b[1].t-a[1].t||b[1].s-a[1].s);
 $('t-nations').innerHTML=`<div class="card"><table><tr><th>Nation</th><th>Soldiers</th><th>Towns</th><th>King</th></tr>`+rows.map(([n,v])=>`<tr><td><span class="sw" style="background:${COL[n]}"></span><b>${NAME[n]}</b></td><td>${v.s}</td><td>${n==='PIRATES'?'Skull Cove':v.t}</td><td>${v.king?'♛ @'+esc(v.king):(n==='PIRATES'?'no king':'<span style="color:var(--mut)">day 5</span>')}</td></tr>`).join('')+`</table></div><div class="note" style="text-align:center">Soldier numbers are the official count of the last video.</div>`;
