@@ -72,11 +72,16 @@ table{width:100%;border-collapse:collapse;font-size:17px}th,td{text-align:left;p
 .sw{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px}
 .tab{display:none}.tab.on{display:block}
 .empty{color:var(--mut);text-align:center;padding:30px 10px}
+.sup{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px;margin:12px 0;text-align:center}
+.sup .big{font-size:46px}.sup h2{margin:4px 0 8px;font-size:26px;color:var(--gold)}.sup p{color:#cfd6df;margin:0 0 16px;line-height:1.5}
+.btn{display:block;max-width:360px;margin:10px auto 0;padding:14px 18px;border-radius:16px;font-weight:700;font-size:19px;text-decoration:none;color:#fff;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.kofi{background:#ff5e5b}.disc{background:#5865f2}.ig{background:linear-gradient(90deg,#f58529,#dd2a7b,#8134af)}
+footer a{color:var(--mut)}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:18px}footer b{color:var(--gold)}
 </style>
 </head>
 <body>
-<nav class="top"><a data-t="map" class="on">Map</a><a data-t="news">News</a><a data-t="nations">Nations</a><a data-t="fallen">Fallen</a><a href="rules.html">Rules</a></nav>
+<nav class="top"><a data-t="map" class="on">Map</a><a data-t="news">News</a><a data-t="nations">Nations</a><a data-t="fallen">Fallen</a><a href="rules.html">Rules</a><a data-t="support">Support</a></nav>
 <header><div class="logo">NEXORA</div><h1 id="h1">Soldier Check</h1><div class="sub" id="sub">Are you still alive? Type your Instagram name.</div></header>
 <main>
 <div class="tick" id="tick"><div></div></div>
@@ -92,8 +97,22 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:18px}footer b{c
 <section class="tab" id="t-news"></section>
 <section class="tab" id="t-nations"></section>
 <section class="tab" id="t-fallen"></section>
+<section class="tab" id="t-support">
+ <div class="sup">
+  <div class="big">☕</div>
+  <h2>Keep Nexora alive</h2>
+  <p>Every map, every battle and every video takes hours of work, every single day. If you enjoy the war, you can support it on Ko-fi. It never buys power in the game: no pay-to-win, ever.</p>
+  <a class="btn kofi" href="https://ko-fi.com/crownofnexora/tiers" target="_blank" rel="noopener">Support on Ko-fi</a>
+ </div>
+ <div class="sup">
+  <h2>Contacts</h2>
+  <p>Questions, ideas, or you want your name removed from the map? Write to us.</p>
+  <a class="btn disc" href="https://discord.gg/ER6C6yQes" target="_blank" rel="noopener">Join our Discord</a>
+  <a class="btn ig" href="https://instagram.com/crownofnexora" target="_blank" rel="noopener">@crownofnexora on Instagram</a>
+ </div>
+</section>
 </main>
-<footer><span id="upd"></span> · All of this really happened · <b>@crownofnexora</b></footer>
+<footer><span id="upd"></span> · All of this really happened · <b>@crownofnexora</b><br><a href="https://ko-fi.com/crownofnexora/tiers" target="_blank" rel="noopener">Ko-fi</a> · <a href="https://discord.gg/ER6C6yQes" target="_blank" rel="noopener">Discord</a> · <a href="?tab=support">Contacts</a></footer>
 
 <script src="s2.js"></script><script src="spots.js"></script><script src="news.js"></script><script src="state.js"></script>
 <script>
@@ -105,10 +124,10 @@ const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>(
 // tabs
 document.querySelectorAll('nav a[data-t]').forEach(a=>a.onclick=()=>{document.querySelectorAll('nav a').forEach(x=>x.classList.remove('on'));a.classList.add('on');
  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));$('t-'+a.dataset.t).classList.add('on');
- const T={map:['Soldier Check','Are you still alive? Type your Instagram name.'],news:['News','What happened in Nexora.'],nations:['Nations','Soldiers, towns and kings.'],fallen:['The Fallen','They fought for their nation. We remember them.']}[a.dataset.t];$('h1').textContent=T[0];$('sub').textContent=T[1]});
+ const T={map:['Soldier Check','Are you still alive? Type your Instagram name.'],news:['News','What happened in Nexora.'],nations:['Nations','Soldiers, towns and kings.'],fallen:['The Fallen','They fought for their nation. We remember them.'],support:['Support','Help Nexora grow, or get in touch.']}[a.dataset.t];$('h1').textContent=T[0];$('sub').textContent=T[1]});
 // ticker + updated
 $('tick').firstChild.innerHTML=NEWS.slice(0,3).map(n=>`<b>${esc(n.d)}</b> · ${esc(n.t)}`).join(' &nbsp;&nbsp;⚔️&nbsp;&nbsp; ');
-$('upd').textContent=ST.day?`Updated: Day ${ST.day}`:'Season 2 starts on 1 December';
+$('upd').textContent=ST.day?`Updated: Day ${ST.day}`:'Season 2 has begun';
 // dots: every soldier gets a stable spot in his nation's land (hash of the name)
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 const mi=$('mi'),dots={};
