@@ -231,7 +231,7 @@ const INFO={VARN:['the frozen north','Frosthelm','Frostcrystal'],OKRAN:['the pur
 const rows=Object.keys(NAME).map(n=>[n,ST.nations[n]||{s:0,t:0,king:''}]).sort((a,b)=>(a[0]==='PIRATES')-(b[0]==='PIRATES')||b[1].t-a[1].t||b[1].s-a[1].s);
 const tot=rows.reduce((a,[,v])=>a+(v.s||0),0)||1;
 $('t-nations').innerHTML=rows.map(([n,v],i)=>{const c=n==='PIRATES'?'#c0392b':COL[n],[land,cap,res]=INFO[n],pct=Math.round(100*(v.s||0)/tot);
- const king=v.king?`♛ King <b>@${esc(v.king)}</b>`:(n==='PIRATES'?'No king. Nobody rules the sea.':(ST.day>=6?'No king yet':'King elected on <b>day 6</b>'));
+ const king=v.king?`${n==='PIRATES'?'☠ Captain':'♛ King'} <b>@${esc(v.king)}</b>`:(n==='PIRATES'?(ST.day>=6?'No captain yet':'Captain elected on <b>day 6</b>'):(ST.day>=6?'No king yet':'King elected on <b>day 6</b>'));
  return `<div class="nat" style="--c:${c}"><img class="pic" src="${n.toLowerCase()}-${v.king?(n==='PIRATES'?'captain':'king'):(n==='PIRATES'?'deckhand':'footman')}.png" alt=""><div class="rank">${n==='PIRATES'?'☠':'#'+(i+1)}</div>
   <h3>${NAME[n]}</h3><div class="land">${land} · capital ${cap} · ${res}</div>
   <div class="nums"><div><b>${v.s||0}</b>soldiers</div><div><b>${n==='PIRATES'?'🏴‍☠️':v.t}</b>${n==='PIRATES'?'Skull Cove':'towns'}</div><div><b>${pct}%</b>of all soldiers</div></div>
