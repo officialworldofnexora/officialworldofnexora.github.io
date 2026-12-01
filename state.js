@@ -1,0 +1,1 @@
+window.STATE={"day": 0, "nations": {"VARN": {"s": 0, "t": 3, "king": ""}, "TARVAK": {"s": 0, "t": 3, "king": ""}, "OKRAN": {"s": 0, "t": 3, "king": ""}, "SARHUN": {"s": 0, "t": 3, "king": ""}, "PIRATES": {"s": 0, "t": 0, "king": ""}}};

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexora · Season 2 Rules</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#0e1217;--card:#141a24;--line:#232b3a;--gold:#ffd23f;--red:#ff5a4a;--blue:#7cc6ff;--green:#6be38c;--txt:#eef2f7;--mut:#9aa6b5}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--txt);font-family:Fredoka,system-ui,sans-serif;font-size:17px;line-height:1.5}
+a{color:var(--gold)}
+nav.top{display:flex;justify-content:center;gap:22px;padding:14px;font-weight:600}
+nav.top a{color:var(--mut);text-decoration:none}nav.top a.on{color:var(--gold)}
+header{text-align:center;padding:8px 16px 4px}
+.logo{font-size:22px;letter-spacing:8px;color:var(--gold);font-weight:700}
+h1{margin:6px 0 0;font-size:40px;line-height:1.05}
+.sub{color:var(--mut);margin-top:6px}
+main{max-width:760px;margin:0 auto;padding:16px 16px 60px}
+.age{display:flex;align-items:center;gap:12px;justify-content:center;margin:14px 0 22px;flex-wrap:wrap}
+.age span{padding:6px 14px;border-radius:999px;font-weight:600;font-size:15px;border:2px solid var(--line);color:var(--mut)}
+.age span.on{border-color:var(--gold);color:var(--ink);background:var(--gold)}
+.quick{background:var(--card);border:4px solid var(--gold);border-radius:24px;padding:18px 22px 10px;margin-bottom:22px}
+.quick h2{margin:0 0 6px;font-size:26px;color:var(--gold)}
+.quick ol{margin:0;padding-left:0;list-style:none;counter-reset:q}
+.quick li{counter-increment:q;position:relative;padding:10px 0 10px 54px;border-top:2px solid var(--line)}
+.quick li:first-child{border-top:0}
+.quick li::before{content:counter(q);position:absolute;left:0;top:8px;width:38px;height:38px;border-radius:12px;background:var(--gold);color:var(--ink);font-weight:700;font-size:22px;text-align:center;line-height:38px}
+.search{width:100%;font:inherit;font-size:18px;padding:12px 16px;border-radius:14px;border:3px solid var(--line);background:#0b0f15;color:var(--txt);outline:none;margin-bottom:14px}
+.search:focus{border-color:var(--gold)}
+details{background:var(--card);border:2px solid var(--line);border-radius:18px;margin:10px 0;overflow:hidden}
+summary{cursor:pointer;padding:16px 20px;font-size:21px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:28px;line-height:1}
+details[open] summary::after{content:"−"}
+details[open] summary{border-bottom:2px solid var(--line)}
+.body{padding:6px 20px 16px}
+.body h3{font-size:18px;color:var(--blue);margin:18px 0 4px}
+.body ul{padding-left:20px;margin:6px 0}.body li{margin:4px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600}
+.tw{overflow-x:auto}
+.locked{border-style:dashed;opacity:.85}
+.locked summary{color:var(--mut)}
+.locked summary::after{content:"🔒";font-size:20px}
+.note{color:var(--mut);font-size:15px}
+.cal{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px 22px;margin-bottom:22px}.cal h2{margin:0;font-size:24px;color:var(--gold)}
+.tl{margin-top:8px;border-left:3px solid var(--line);padding-left:16px}
+.st{position:relative;padding:8px 0}.st::before{content:"";position:absolute;left:-24px;top:14px;width:13px;height:13px;border-radius:50%;background:var(--line);border:3px solid var(--ink)}
+.st b{display:inline-block;min-width:68px;color:var(--mut)}.st span{color:var(--txt)}
+.st.on::before{background:var(--gold)}.st.on b{color:var(--gold)}.st.war b{color:var(--red)}.st.war::before{background:var(--red)}.st.ag2 b{color:var(--blue)}.st.ag2::before{background:var(--blue)}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:20px}footer b{color:var(--gold)}
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html">Map</a><a href="index.html?tab=news">News</a><a href="index.html?tab=nations">Nations</a><a href="index.html?tab=fallen">Fallen</a><a class="on" href="rules.html">Rules</a></nav>
+<header>
+  <div class="logo">NEXORA</div>
+  <h1>Season 2 Rules</h1>
+  <div class="sub">Real players. Real wars. All of this really happened.</div>
+</header>
+<main>
+<div class="age"><span class="on">AGE I · Age of Swords · days 1–14</span><span>AGE II · 🔒</span><span>AGE III · 🔒</span></div>
+
+<section class="quick">
+<h2>The rules in 8 lines</h2>
+<ol>
+<li>Comment the name of a nation (or PIRATES) and follow the account: you are 1 soldier, with your name on the map.</li>
+<li>Every day the video comes out at 17:00. Orders are due by 12:00 the next day.</li>
+<li>Each nation makes at most 1 battle, 1 build and 1 law or trade per day.</li>
+<li>The king, elected by the players, decides. The people vote the law and can overthrow the king with REVOLT.</li>
+<li>In battle the higher strength wins: soldiers plus bonuses (capital, walls, weapons). In a tie, the defender wins.</li>
+<li>If you fall, you stay in the game as an advisor, but you don't fight any more.</li>
+<li>You can propose any idea: the name is free, the effect comes from the menu.</li>
+<li>Whoever holds the most towns on day 50 wins, or all 12 before. The pirates have a secret way to win.</li>
+</ol>
+</section>
+
+<section class="cal">
+<h2>Season 2 calendar</h2>
+<p class="note">New things unlock during the season. Day 1 is simple: comment, give orders, build.</p>
+<div class="tl">
+<div class="st on"><b>Day 1</b><span>Soldiers · people's orders · wall · farm · mine</span></div>
+<div class="st"><b>Day 3</b><span>Creative builds · barracks (archers, knights) · weapons and armour</span></div>
+<div class="st"><b>Day 5</b><span>Ships · elected kings · trades and market · pirates prepare their fleet</span></div>
+<div class="st war"><b>Day 7</b><span>⚔️ WAR · Starsalt Isle and Blackpowder Isle open · pirate raids · interceptions at sea</span></div>
+<div class="st"><b>Day 9</b><span>Defense tower · trap · merchants</span></div>
+<div class="st"><b>Day 11</b><span>Laws (capitalism or communism) · heroes</span></div>
+<div class="st ag2"><b>Day 15</b><span>AGE II · Crown Isle · Mist Isle · legendary creatures · rebellion · siege</span></div>
+<div class="st"><b>Day 21</b><span>Supernations</span></div>
+<div class="st ag2"><b>Day 30</b><span>AGE III · 🔒</span></div>
+</div></section>
+
+<input class="search" id="q" placeholder="Search the rules (e.g. food, walls, revolt)">
+
+<details><summary>The world and how to win</summary><div class="body">
+<div class="tw"><table><tr><th>Nation</th><th>Land</th><th>Capital</th><th>Other towns</th><th>Resource</th><th>Used for</th></tr>
+<tr><td>Varn</td><td>snow</td><td>Frosthelm</td><td>Rimeholt, Icewatch</td><td>Frostcrystal</td><td>defense</td></tr>
+<tr><td>Tarvak</td><td>western plains</td><td>Galehorn</td><td>Windridge, Ironhoof</td><td>Corestone</td><td>ships</td></tr>
+<tr><td>Okran</td><td>purple highlands</td><td>Scarhold</td><td>Redcliff, Rockmaw</td><td>Shadowstone</td><td>attack</td></tr>
+<tr><td>Sarhun</td><td>desert</td><td>Sunspire</td><td>Mirage, Dunewatch</td><td>Amber</td><td>money</td></tr>
+<tr><td>Pirates</td><td>sea</td><td>Skull Cove</td><td>none</td><td>none</td><td>raids</td></tr></table></div>
+<ul><li><b>Borders.</b> Varn borders Okran, Tarvak borders Sarhun. Everything else is reached by sea. All 12 towns are on the coast.</li>
+<li><b>Islands.</b> Starsalt Isle and Blackpowder Isle open on day 7 and can only be taken with a landing. Crown Isle and Mist Isle open on day 15. Locked islands are covered by clouds on the map.</li>
+<li><b>Victory.</b> A nation holding all 12 towns wins at once. Otherwise, after day 50, the nation with the most towns wins (each island counts 1). Tie: more soldiers, then more resources, then a shared win.</li>
+<li><b>Gifted towns.</b> A town taken empty, without a battle, on days 46–50 does not count in the final ranking.</li></ul>
+</div></details>
+
+<details><summary>Players, heroes and titles</summary><div class="body">
+<ul><li><b>Soldier.</b> Comment a nation's name and follow the account. The first nation you write counts; no nation = the nation with the fewest soldiers.</li>
+<li><b>One person, one nation</b> for the whole season.</li>
+<li><b>Season 1 veterans</b> count as 2 soldiers (the second is a nameless squire).</li>
+<li><b>The fallen</b> don't come back as soldiers. They stay in the groups, vote and advise. They can't come back with another nation, the pirates or a second account.</li>
+<li><b>Fake accounts</b> made to inflate a nation don't become soldiers.</li>
+<li><b>Recruiter.</b> Bring 3 recruits ("VARN, invited by @name") and you get the title. The best of the week is named in the video.</li>
+<li><b>Hero.</b> From day 11 each nation has 1 hero: the player who commented on the most days. +25% to the army he follows. If that army loses, the hero falls.</li>
+<li><b>Titles</b> (shown on the map, no strength): Season 1 Veteran, Recruiter, Herald, Chronicler, MVP of the day.</li>
+<li><b>Hierarchy.</b> King, commander, up to 3 captains, soldiers. Captains sit in the Council and see the town numbers.</li></ul>
+</div></details>
+
+<details><summary>The day and the order form</summary><div class="body">
+<ol><li><b>17:00</b> the video comes out: today's battles and a new rule.</li>
+<li><b>22:00</b> new soldiers are counted. King and commander get the Council report.</li>
+<li><b>12:00 next day</b> deadline for orders. Late orders don't count, no exceptions.</li></ol>
+<div class="tw"><table><tr><th>Field</th><th>What it contains</th><th>Limit</th></tr>
+<tr><td>NEW SOLDIERS</td><td>where the new soldiers go</td><td>default: the capital</td></tr>
+<tr><td>TRAIN</td><td>footmen to turn into other units</td><td>10 per day</td></tr>
+<tr><td>BATTLE</td><td>ATTACK, LANDING, REBEL, MOVE or nothing</td><td>1 per day</td></tr>
+<tr><td>BUILD</td><td>structure, ship, weapon, armour or ritual</td><td>1 per day</td></tr>
+<tr><td>LAW / TRADE</td><td>one law or one trade</td><td>1 per day</td></tr>
+<tr><td>SHIPS</td><td>PORT, PATROL, SUPPORT, LANDING</td><td>secret</td></tr>
+<tr><td>DEALS</td><td>alliances and pacts</td><td>secret, both kings must write it</td></tr></table></div>
+<p class="note">Free every day: one spy (1 Amber) and orders to ships already built.</p>
+</div></details>
+
+<details><summary>Who rules: kings, laws and revolts</summary><div class="body">
+<ul><li><b>Days 1–6, democracy.</b> The most liked comment under the nation's post decides, written like the order form.</li>
+<li><b>Election.</b> From day 5, write KING under your nation's post. At 12:00 on day 6 the most liked comment wins; second place becomes commander.</li>
+<li><b>If the king is silent</b> the commander decides, then the most voted comment. After 3 silent days the crown passes to the commander.</li>
+<li><b>Term:</b> 10 days. New votes on days 17, 27 and 37. A king can abdicate.</li>
+<li><b>Laws.</b> The king proposes 2, the people choose with a story poll. A law lasts up to 7 days, gives no battle bonus and no soldiers or resources from nothing.</li>
+<li><b>Economic system</b> (from day 11). Capitalism (+1 own resource per day) or Communism (+1 soldier per day in the capital). Can change every 5 days.</li>
+<li><b>REVOLT.</b> A REVOLT comment with more likes than the king's order, and likes from at least 20% of living soldiers (min. 5), overthrows the king.</li>
+<li><b>Mission of Nexora.</b> Every video has a mission for the whole world. If the world makes it, every nation gets +1 Food.</li></ul>
+</div></details>
+
+<details><summary>Economy, food and trade</summary><div class="body">
+<p>Every nation starts with 6 of its own resource, 3 of each other resource and 5 Food. No nation is enough on its own. Bars hold 10; Food has no limit.</p>
+<div class="tw"><table><tr><th>Income</th><th>How much</th><th>Condition</th></tr>
+<tr><td>Own resource</td><td>+2 per day</td><td>whoever holds that nation's capital</td></tr>
+<tr><td>Mine</td><td>+1 per day</td><td>one per nation</td></tr>
+<tr><td>Food</td><td>+1 per day</td><td>every nation</td></tr>
+<tr><td>Farm</td><td>+1 Food every 2 days</td><td>one per town</td></tr>
+<tr><td>Merchants' help</td><td>+1 per day</td><td>from day 9, the nation with the fewest towns</td></tr></table></div>
+<h3>Food</h3>
+<p>Every 3 days each nation pays Food for its army: 1 Food up to 20 soldiers, up to 8 Food over 180. Not enough Food = famine: you lose 25% of your soldiers.</p>
+<h3>Loot</h3>
+<p>Conquering a town takes 2 of the loser's own resource.</p>
+<h3>Trades</h3>
+<p>Up to 4 resources per side. Neighbours trade by land, safely. Everyone else trades by sea, and sea trades can be intercepted.</p>
+</div></details>
+
+<details><summary>Buildings (Age I)</summary><div class="body">
+<p>1 build per day, each costs 3 resources. One of each type per town.</p>
+<div class="tw"><table><tr><th>Building</th><th>Cost</th><th>Effect</th></tr>
+<tr><td>Wall</td><td>2 Frostcrystal + 1 Corestone</td><td>+50% defense. If the town holds, it cracks (+25%); the second time it collapses</td></tr>
+<tr><td>Defense tower</td><td>2 Frostcrystal + 1 Amber</td><td>defenders lose 25% less; it cracks after a battle, then collapses (day 9)</td></tr>
+<tr><td>Trap</td><td>2 Shadowstone + 1 Frostcrystal</td><td>secret: attackers lose 20% before the battle (day 9)</td></tr>
+<tr><td>Farm</td><td>1 Food + 2 of your choice</td><td>+1 Food every 2 days</td></tr>
+<tr><td>Mine</td><td>2 Amber + 1 Corestone</td><td>+1 own resource per day</td></tr>
+<tr><td>Market</td><td>2 Amber + 1 Corestone</td><td>trade with the merchants (day 5)</td></tr>
+<tr><td>Barracks</td><td>2 Shadowstone + 1 Frostcrystal</td><td>unlocks archers and knights (day 3)</td></tr>
+<tr><td>Shipyard</td><td>3 of your choice</td><td>unlocks ships (day 5)</td></tr></table></div>
+<ul><li><b>Weapons and armour</b> (day 3): 3 resources, +25% for one battle.</li>
+<li><b>Creative builds</b> (day 3): invent your own, name and shape are yours. Up to 3 per town, 3 resources each. Two kinds: <b>battle</b> (+25% to whoever fights from that town; after a battle it cracks to +10%, the second time it collapses; it marches with the army and stays in a conquered town) or <b>income</b> (+1 normal resource every 2 days, never a rare one; it passes to whoever conquers the town). The best ones go in the video with your name.</li></ul>
+</div></details>
+
+<details><summary>Army and battles</summary><div class="body">
+<div class="tw"><table><tr><th>Unit</th><th>How</th><th>Attack</th><th>Defense</th></tr>
+<tr><td>Footman</td><td>every comment</td><td>1</td><td>1</td></tr>
+<tr><td>Archer</td><td>barracks, 1 Frostcrystal per 10</td><td>1</td><td>1.5</td></tr>
+<tr><td>Knight</td><td>barracks, 2 of your choice per 10</td><td>1.5</td><td>1</td></tr></table></div>
+<h3>How a battle is calculated</h3>
+<ol><li>Trap: the attacker loses 20% (min. 5).</li><li>Base strength: soldiers × their value.</li><li>Bonuses are added up and applied.</li><li>Higher strength wins. Tie: the defender wins.</li></ol>
+<div class="tw"><table><tr><th>Bonus</th><th>Attack</th><th>Defense</th></tr>
+<tr><td>Capital (own nation only)</td><td></td><td>+100%</td></tr><tr><td>Wall</td><td></td><td>+50%</td></tr>
+<tr><td>Weapon / armour</td><td>+25%</td><td>+25%</td></tr><tr><td>Hero</td><td>+25%</td><td>+25%</td></tr>
+<tr><td>Creative build (battle)</td><td>+25% (cracked +10%)</td><td>+25% (cracked +10%)</td></tr><tr><td>Landing without a warship</td><td>−25%</td><td></td></tr></table></div>
+<h3>Example</h3>
+<p>40 attack 20 behind a wall: 40 against 30, the town falls. Attacker loses 8, defender 5.</p>
+</div></details>
+
+<details><summary>Attack rules</summary><div class="body"><ul>
+<li><b>From day 7. One per day,</b> from your town to a bordering town, or a landing on any town or island.</li>
+<li><b>Minimum 10 soldiers</b> to attack.</li>
+<li><b>Declared attacks can't be withdrawn.</b> Soldiers who leave don't defend.</li>
+<li><b>Capitals</b> can be attacked only if you already hold another town of that nation. Each capital has 5 royal guards.</li>
+<li><b>Truce:</b> days 1–6, no battles between nations on the continent.</li>
+<li><b>Fog of war:</b> the video shows only each nation's totals.</li>
+<li><b>REBEL:</b> new soldiers rise up inside a town born in your nation.</li></ul></div></details>
+
+<details><summary>Alliances and Supernations</summary><div class="body"><ul>
+<li><b>Alliances</b> are written by both kings in DEALS and broken with BREAK.</li>
+<li><b>Supernation:</b> from day 21 two nations can merge, with a yes from both kings and both peoples. One king, one storehouse, one order form. It wins on day 50 only with at least 8 towns.</li></ul></div></details>
+
+<details><summary>Ships and the sea</summary><div class="body">
+<div class="tw"><table><tr><th>Ship</th><th>Cost</th><th>Strength</th><th>What it does</th></tr>
+<tr><td>Landing ship</td><td>3 of your choice</td><td>5</td><td>carries 40 soldiers (day 5)</td></tr>
+<tr><td>Frigate</td><td>2 Shadowstone + 1 Corestone</td><td>10</td><td>warship: fights, escorts, intercepts. Carries no soldiers (day 5)</td></tr></table></div>
+<p>Orders: PORT defends a town, PATROL watches a route, SUPPORT escorts a trade, LANDING carries soldiers to attack.</p>
+</div></details>
+
+<details><summary>Pirates and islands</summary><div class="body"><ul>
+<li><b>The fifth nation.</b> Players who comment PIRATES, plus the soldiers of eliminated nations. They don't conquer towns, produce or eat.</li>
+<li><b>Days 1–6:</b> they recruit, build their fleet and sell themselves as mercenaries. <b>Raids</b> from day 7, every 2 days on a coastal town: they steal 2 resources and sail home.</li>
+<li><b>Mercenaries:</b> nations can pay the pirates in Amber.</li>
+<li><b>How they win:</b> a secret. Something is hidden in Nexora, and only the pirates can find it.</li>
+<li><b>Starsalt Isle</b> (+1 Starsalt every 2 days: brings 10 fallen back to life) and <b>Blackpowder Isle</b> (+1 every 2 days: powder kegs, +25% in an attack) are guarded by 20 neutral soldiers and open on day 7.</li></ul></div></details>
+
+<details class="locked"><summary>Age II · Age of Siege</summary><div class="body"><p>Unlocks on day 15. Crown Isle and Mist Isle open, legendary creatures, rebellion and new siege weapons.</p></div></details>
+<details class="locked"><summary>Age III · ???</summary><div class="body"><p>Unlocks on day 30.</p></div></details>
+<details class="locked"><summary>World Goals</summary><div class="body"><p>Something happens when the account reaches 1,000 followers.</p></div></details>
+
+</main>
+<footer>Updated: Day 0 · All of this really happened · <b>@crownofnexora</b></footer>
+<script>
+const q=document.getElementById('q'),ds=[...document.querySelectorAll('details:not(.locked)')];
+q.oninput=()=>{const v=q.value.trim().toLowerCase();ds.forEach(d=>{const hit=!v||d.textContent.toLowerCase().includes(v);d.style.display=hit?'':'none';d.open=!!v&&hit})};
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Nexora · Season 2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+<style>
+:root{--ink:#0e1217;--card:#141a24;--line:#232b3a;--gold:#ffd23f;--red:#ff5a4a;--txt:#eef2f7;--mut:#9aa6b5}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--txt);font-family:Fredoka,system-ui,sans-serif}
+nav.top{display:flex;justify-content:center;gap:6px;padding:12px 8px 0;flex-wrap:wrap}
+nav.top a{color:var(--mut);text-decoration:none;font-weight:600;padding:8px 14px;border-radius:12px;cursor:pointer}
+nav.top a.on{color:var(--ink);background:var(--gold)}
+header{text-align:center;padding:14px 16px 4px}
+.logo{font-size:20px;letter-spacing:8px;color:var(--gold);font-weight:700}
+h1{margin:4px 0 0;font-size:34px;line-height:1.05}
+.sub{color:var(--mut);margin-top:6px;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:10px 14px 50px}
+.tick{overflow:hidden;white-space:nowrap;background:var(--card);border:2px solid var(--line);border-radius:14px;margin:12px 0;padding:9px 0}
+.tick div{display:inline-block;padding-left:100%;animation:tk 40s linear infinite;color:var(--txt)}
+.tick b{color:var(--gold)}@keyframes tk{to{transform:translateX(-100%)}}
+.search{display:flex;gap:10px;margin:12px 0}
+.search input{flex:1;min-width:0;font:inherit;font-size:19px;padding:13px 16px;border-radius:16px;border:3px solid #2a3344;background:#0b0f15;color:var(--txt);outline:none}
+.search input:focus{border-color:var(--gold)}
+.search button{font:inherit;font-size:19px;font-weight:700;padding:0 20px;border-radius:16px;border:0;background:var(--gold);color:var(--ink);cursor:pointer}
+.result{display:none;background:var(--card);border:4px solid var(--gold);border-radius:22px;padding:18px 20px;margin-bottom:14px}
+.who{font-size:26px;font-weight:700;word-break:break-all}
+.badge{display:inline-block;font-weight:700;font-size:20px;padding:5px 14px;border-radius:12px;margin-top:8px}
+.alive{background:#14361f;color:#6be38c}.fell{background:#3a1515;color:var(--red)}.none{background:#2a3344;color:var(--mut)}
+.note{color:var(--mut);font-size:15px;margin-top:8px}
+.mapwrap{position:relative;border-radius:22px;overflow:hidden;border:4px solid var(--line);background:#8fb2c6;aspect-ratio:1080/1350;touch-action:none;cursor:grab}
+.mapin{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0}
+.mapin img{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.mapin{--iz:1}.dot{position:absolute;width:calc(10px*var(--iz));height:calc(10px*var(--iz));margin:calc(-5px*var(--iz)) 0 0 calc(-5px*var(--iz));border-radius:50%;border:calc(1px*var(--iz)) solid rgba(0,0,0,.55)}
+.dot.fell{background:#555!important}
+.dot.me{width:calc(16px*var(--iz));height:calc(16px*var(--iz));margin:calc(-8px*var(--iz)) 0 0 calc(-8px*var(--iz));border:calc(3px*var(--iz)) solid #fff;box-shadow:0 0 0 calc(4px*var(--iz)) var(--gold),0 0 calc(22px*var(--iz)) var(--gold);z-index:3;animation:pl 1s ease-in-out infinite alternate}
+@keyframes pl{to{transform:scale(1.35)}}
+.king{position:absolute;transform:translate(-50%,-160%) scale(var(--iz));transform-origin:50% 100%;background:#000c;color:var(--gold);font-weight:700;font-size:15px;padding:3px 9px;border-radius:9px;white-space:nowrap}
+.zoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.zoom button{width:40px;height:40px;border-radius:12px;border:0;background:#000b;color:#fff;font-size:22px;font-weight:700;cursor:pointer}
+.cap{text-align:center;color:var(--mut);font-size:14px;margin-top:8px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 18px;margin:10px 0}
+.card .d{color:var(--gold);font-weight:700;font-size:14px}.card h3{margin:2px 0 4px;font-size:20px}.card p{margin:0;color:#cfd6df}
+table{width:100%;border-collapse:collapse;font-size:17px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600;font-size:14px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px}
+.tab{display:none}.tab.on{display:block}
+.empty{color:var(--mut);text-align:center;padding:30px 10px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:18px}footer b{color:var(--gold)}
+</style>
+</head>
+<body>
+<nav class="top"><a data-t="map" class="on">Map</a><a data-t="news">News</a><a data-t="nations">Nations</a><a data-t="fallen">Fallen</a><a href="rules.html">Rules</a></nav>
+<header><div class="logo">NEXORA</div><h1 id="h1">Soldier Check</h1><div class="sub" id="sub">Are you still alive? Type your Instagram name.</div></header>
+<main>
+<div class="tick" id="tick"><div></div></div>
+
+<section class="tab on" id="t-map">
+ <form class="search" id="f"><input id="q" placeholder="@yourname" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Check</button></form>
+ <div class="result" id="r"></div>
+ <div class="mapwrap" id="mw"><div class="mapin" id="mi"><img src="assets/map-s2.png" alt="The map of Nexora, Season 2" draggable="false"></div>
+  <div class="zoom"><button id="zi">+</button><button id="zo">−</button></div></div>
+ <div class="cap">Drag and zoom the map · every dot is a real player · towns are secret (fog of war)</div>
+</section>
+
+<section class="tab" id="t-news"></section>
+<section class="tab" id="t-nations"></section>
+<section class="tab" id="t-fallen"></section>
+</main>
+<footer><span id="upd"></span> · All of this really happened · <b>@crownofnexora</b></footer>
+
+<script src="data/s2.js"></script><script src="data/spots.js"></script><script src="data/news.js"></script><script src="data/state.js"></script>
+<script>
+const S2=window.S2||{},SP=window.SPOTS||{},NEWS=window.NEWS||[],ST=window.STATE||{day:0,nations:{}};
+const COL={VARN:'#4f9dff',OKRAN:'#b06bff',TARVAK:'#43c463',SARHUN:'#ffa53d',PIRATES:'#222'};
+const NAME={VARN:'Varn',OKRAN:'Okran',TARVAK:'Tarvak',SARHUN:'Sarhun',PIRATES:'Pirates'};
+const CAPITAL={VARN:[.52,.20],OKRAN:[.78,.42],TARVAK:[.23,.45],SARHUN:[.65,.62]};
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// tabs
+document.querySelectorAll('nav a[data-t]').forEach(a=>a.onclick=()=>{document.querySelectorAll('nav a').forEach(x=>x.classList.remove('on'));a.classList.add('on');
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));$('t-'+a.dataset.t).classList.add('on');
+ const T={map:['Soldier Check','Are you still alive? Type your Instagram name.'],news:['News','What happened in Nexora.'],nations:['Nations','Soldiers, towns and kings.'],fallen:['The Fallen','They fought for their nation. We remember them.']}[a.dataset.t];$('h1').textContent=T[0];$('sub').textContent=T[1]});
+// ticker + updated
+$('tick').firstChild.innerHTML=NEWS.slice(0,3).map(n=>`<b>${esc(n.d)}</b> · ${esc(n.t)}`).join(' &nbsp;&nbsp;⚔️&nbsp;&nbsp; ');
+$('upd').textContent=ST.day?`Updated: Day ${ST.day}`:'Season 2 starts on 1 December';
+// dots: every soldier gets a stable spot in his nation's land (hash of the name)
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const mi=$('mi'),dots={};
+for(const [u,s] of Object.entries(S2)){const pts=SP[s.n];if(!pts)continue;const p=pts[hash(u)%pts.length];
+ const d=document.createElement('div');d.className='dot'+(s.s==='fell'?' fell':'');d.style.left=p[0]*100+'%';d.style.top=p[1]*100+'%';d.style.background=COL[s.n];mi.appendChild(d);dots[u]=d}
+for(const [n,c] of Object.entries(CAPITAL)){const k=(ST.nations[n]||{}).king;if(!k)continue;const e=document.createElement('div');e.className='king';e.style.left=c[0]*100+'%';e.style.top=c[1]*100+'%';e.textContent='♛ @'+k;mi.appendChild(e)}
+// pan + zoom
+let z=1,x=0,y=0;const mw=$('mw');
+const apply=()=>{const W=mw.clientWidth,H=mw.clientHeight;x=Math.min(0,Math.max(W-W*z,x));y=Math.min(0,Math.max(H-H*z,y));mi.style.transform=`translate(${x}px,${y}px) scale(${z})`;mi.style.setProperty('--iz',1/z)};
+const zoomAt=(nz,cx,cy)=>{nz=Math.max(1,Math.min(6,nz));x=cx-(cx-x)*nz/z;y=cy-(cy-y)*nz/z;z=nz;apply()};
+mw.addEventListener('wheel',e=>{e.preventDefault();const r=mw.getBoundingClientRect();zoomAt(z*(e.deltaY<0?1.2:1/1.2),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+const P=new Map();let last=null;
+mw.addEventListener('pointerdown',e=>{mw.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY])});
+mw.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const old=P.get(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);
+ if(P.size===1){x+=e.clientX-old[0];y+=e.clientY-old[1];apply()}
+ else if(P.size===2){const [a,b]=[...P.values()],dist=Math.hypot(a[0]-b[0],a[1]-b[1]);if(last){const r=mw.getBoundingClientRect();zoomAt(z*dist/last,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top)}last=dist}});
+const up=e=>{P.delete(e.pointerId);if(P.size<2)last=null};mw.addEventListener('pointerup',up);mw.addEventListener('pointercancel',up);
+$('zi').onclick=()=>zoomAt(z*1.5,mw.clientWidth/2,mw.clientHeight/2);$('zo').onclick=()=>zoomAt(z/1.5,mw.clientWidth/2,mw.clientHeight/2);
+const flyTo=(px,py)=>{const W=mw.clientWidth,H=mw.clientHeight;z=4;x=W/2-px*W*z;y=H/2-py*H*z;mi.style.transition='transform .9s ease';apply();setTimeout(()=>mi.style.transition='',950)};
+// find your soldier
+$('f').onsubmit=e=>{e.preventDefault();const name=$('q').value.trim().replace(/^@/,'').toLowerCase();const box=$('r');if(!name){box.style.display='none';return}
+ document.querySelectorAll('.dot.me').forEach(d=>d.classList.remove('me'));
+ const s=S2[name];let h=`<div class="who">@${esc(name)}</div>`;
+ if(s){h+=`<div style="color:${COL[s.n]==='#222'?'#ff5a4a':COL[s.n]};font-weight:700;font-size:22px;margin-top:4px">${esc(NAME[s.n]||s.n)}</div>`+(s.s==='alive'?`<span class="badge alive">ALIVE</span>`:`<span class="badge fell">FELL ON DAY ${esc(s.d)}</span>`);
+  const d=dots[name];if(d){d.classList.add('me');flyTo(parseFloat(d.style.left)/100,parseFloat(d.style.top)/100)}}
+ else h+=`<span class="badge none">NOT ENLISTED YET</span><div class="note">${ST.day?'Comment your nation under today\'s video to join the war.':'Season 2 starts on 1 December. Comment a nation under our videos to join.'}</div>`;
+ box.innerHTML=h;box.style.display='block'};
+const tb=new URLSearchParams(location.search).get('tab');if(tb){const a=document.querySelector(`nav a[data-t="${tb}"]`);if(a)a.click()}
+const u=new URLSearchParams(location.search).get('u');if(u){$('q').value=u;$('f').requestSubmit()}
+// news
+$('t-news').innerHTML=NEWS.length?NEWS.map(n=>`<div class="card"><div class="d">${esc(n.d)}</div><h3>${esc(n.t)}</h3><p>${esc(n.x)}</p></div>`).join(''):'<div class="empty">No news yet.</div>';
+// nations
+const rows=Object.keys(NAME).map(n=>{const v=ST.nations[n]||{s:0,t:0,king:''};return [n,v]}).sort((a,b)=>b[1].t-a[1].t||b[1].s-a[1].s);
+$('t-nations').innerHTML=`<div class="card"><table><tr><th>Nation</th><th>Soldiers</th><th>Towns</th><th>King</th></tr>`+rows.map(([n,v])=>`<tr><td><span class="sw" style="background:${COL[n]}"></span><b>${NAME[n]}</b></td><td>${v.s}</td><td>${n==='PIRATES'?'Skull Cove':v.t}</td><td>${v.king?'♛ @'+esc(v.king):(n==='PIRATES'?'no king':'<span style="color:var(--mut)">day 5</span>')}</td></tr>`).join('')+`</table></div><div class="note" style="text-align:center">Soldier numbers are the official count of the last video.</div>`;
+// fallen
+const fl=Object.entries(S2).filter(([u,s])=>s.s==='fell').sort((a,b)=>b[1].d-a[1].d);
+$('t-fallen').innerHTML=fl.length?'<div class="card"><table><tr><th>Soldier</th><th>Nation</th><th>Fell on</th></tr>'+fl.map(([u,s])=>`<tr><td>@${esc(u)}</td><td style="color:${COL[s.n]}">${NAME[s.n]||s.n}</td><td>Day ${esc(s.d)}</td></tr>`).join('')+'</table></div>':'<div class="empty">Nobody has fallen yet. The war begins on day 7.</div>';
+</script>
+</body>
+</html>
