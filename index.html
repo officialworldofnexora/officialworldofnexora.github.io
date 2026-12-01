@@ -43,6 +43,10 @@ main{max-width:760px;margin:0 auto;padding:10px 14px 50px}
 .fut .ln{z-index:1;width:70%;height:2px;background:#fff6;margin:5px 0}
 .fut .st{z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;color:#fff;font-size:14px;font-weight:600;text-shadow:0 1px 2px #0008}
 .fut .st b{font-size:16px;margin-right:5px}
+.fut .sub{position:absolute;right:10px;top:46px;z-index:2;display:flex;flex-direction:column;align-items:center;animation:pop .6s .25s both cubic-bezier(.2,1.6,.4,1)}
+.fut .sub img{width:58px;filter:drop-shadow(0 3px 4px #000a)}
+.fut .sub span{margin-top:-4px;font-size:11px;font-weight:700;letter-spacing:1.5px;padding:2px 7px;border-radius:7px;color:#fff;background:#0008}
+.fut.LEGEND{background:linear-gradient(160deg,#fff,#ffd23f 25%,#ff9f1a 55%,#fff3b0 80%,#ffd23f);box-shadow:0 10px 30px #000a,0 0 50px #ffd23faa}
 .fut .dead{position:absolute;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:3;color:var(--red);font-size:30px;font-weight:700;transform:rotate(-12deg);text-shadow:0 2px 6px #000}
 .who{font-size:26px;font-weight:700;word-break:break-all}
 .badge{display:inline-block;font-weight:700;font-size:20px;padding:5px 14px;border-radius:12px;margin-top:8px}
@@ -118,7 +122,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:18px}footer b{c
 </main>
 <footer><span id="upd"></span> · All of this really happened · <b>@crownofnexora</b><br><a href="https://ko-fi.com/crownofnexora/tiers" target="_blank" rel="noopener">Ko-fi</a> · <a href="https://discord.gg/ER6C6yQes" target="_blank" rel="noopener">Discord</a> · <a href="?tab=support">Contacts</a></footer>
 
-<script src="s2.js"></script><script src="spots.js"></script><script src="news.js"></script><script src="state.js"></script>
+<script src="s2.js"></script><script src="spots.js"></script><script src="news.js"></script><script src="state.js"></script><script src="subs.js"></script>
 <script>
 const S2=window.S2||{},SP=window.SPOTS||{},NEWS=window.NEWS||[],ST=window.STATE||{day:0,nations:{}};
 const COL={VARN:'#4f9dff',OKRAN:'#b06bff',TARVAK:'#43c463',SARHUN:'#ffa53d',PIRATES:'#222'};
@@ -164,11 +168,11 @@ const flyTo=(px,py)=>{const W=mw.clientWidth,H=mw.clientHeight;z=4;x=W/2-px*W*z;
 // find your soldier
 $('f').onsubmit=e=>{e.preventDefault();const name=$('q').value.trim().replace(/^@/,'').toLowerCase();const box=$('r');if(!name){box.style.display='none';return}
  document.querySelectorAll('.sol.me').forEach(d=>d.classList.remove('me'));document.querySelectorAll('.tag').forEach(t=>t.remove());
- const s=S2[name];
+ const s=S2[name];const SB=(window.SUBS||{})[name];
  if(s){const r=rankOf(name,s),c=s.n==='PIRATES'?'#c0392b':COL[s.n],unit=r==='king'?(s.n==='PIRATES'?'Captain':'King'):(s.n==='PIRATES'&&!(s.u&&s.u!=='footman')?'Deckhand':(UNIT[s.u||'footman']||'Footman'));
   const rk=s.n==='PIRATES'&&r==='king'?['CPT','Captain']:RANK[r];
-  box.className='result';box.innerHTML=`<div class="fut" style="--c:${c}"><div class="in">
-   <div class="rk"><b>${rk[0]}</b><span>${esc(rk[1].toUpperCase())}</span></div><div class="nt">${esc((NAME[s.n]||s.n).toUpperCase())}</div>
+  box.className='result';box.innerHTML=`<div class="fut ${SB||''}" style="--c:${c}"><div class="in">
+   <div class="rk"><b>${rk[0]}</b><span>${esc(rk[1].toUpperCase())}</span></div><div class="nt">${esc((NAME[s.n]||s.n).toUpperCase())}</div>${SB?`<div class="sub"><img src="scudo-${SB.toLowerCase()}.png" alt=""><span>${SB}</span></div>`:''}
    <img class="pic" src="${imgOf(name,s)}" alt="">
    <div class="nm">@${esc(name)}</div><div class="ln"></div>
    <div class="st"><span><b>${esc(unit)}</b></span><span><b>${s.s==='alive'?'ALIVE':'FELL'}</b></span>
