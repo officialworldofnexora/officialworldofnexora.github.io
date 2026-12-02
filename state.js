@@ -1,1 +1,1 @@
-window.STATE={"day": 0, "nations": {"VARN": {"s": 30, "t": 3, "king": ""}, "TARVAK": {"s": 9, "t": 3, "king": ""}, "OKRAN": {"s": 12, "t": 3, "king": ""}, "SARHUN": {"s": 11, "t": 3, "king": ""}, "PIRATES": {"s": 19, "t": 0, "king": ""}}};
+window.STATE={"day": 0, "nations": {"VARN": {"s": 37, "t": 3, "king": ""}, "TARVAK": {"s": 11, "t": 3, "king": ""}, "OKRAN": {"s": 24, "t": 3, "king": ""}, "SARHUN": {"s": 11, "t": 3, "king": ""}, "PIRATES": {"s": 24, "t": 0, "king": ""}}};
