@@ -1,6 +1,12 @@
 // newest first. d = date or "Day N", t = title, x = text
 // optional: n = nation (VARN OKRAN TARVAK SARHUN PIRATES) for colour + soldier, k = tag (SEASON WAR BUILD KING ALLIANCE FALLEN)
 window.NEWS=[
+ {d:"Day 4",k:"SEASON",t:"169 soldiers now",x:"48 new soldiers joined, 43 of them for Varn. Varn 83 · Pirates 29 · Okran 26 · Sarhun 16 · Tarvak 15."},
+ {d:"Day 3",k:"BUILD",n:"VARN",t:"Varn raises a defense tower at Icewatch",x:"The most liked Varn order: a tower to guard the north."},
+ {d:"Day 3",k:"BUILD",n:"OKRAN",t:"Okran digs a mine at Scarhold",x:"Okran's capital starts digging."},
+ {d:"Day 3",k:"BUILD",n:"TARVAK",t:"Tarvak plants a farm at Galehorn",x:"Food for the armies first."},
+ {d:"Day 3",k:"BUILD",n:"SARHUN",t:"Sarhun builds archer barracks at Sunspire",x:"Sarhun can now train archers."},
+ {d:"Day 3",k:"SEASON",n:"PIRATES",t:"Islet 8 is now Loot Lagoon",x:"The crew solved the riddle: Sunspire. And named their second islet."},
  {d:"Day 3",k:"SEASON",t:"New builds unlocked",x:"From today: barracks (archers and knights), defense towers, traps, weapons and armour, and creative builds. Write your nation's order under today's posts."},
  {d:"Day 3",k:"SEASON",t:"121 soldiers now",x:"12 new soldiers joined. Varn 40 · Pirates 28 · Okran 26 · Sarhun 15 · Tarvak 12."},
  {d:"Day 2",k:"BUILD",n:"VARN",t:"Varn digs a mine at Frosthelm",x:"The most liked Varn order: a mine first, to get the resources flowing."},
