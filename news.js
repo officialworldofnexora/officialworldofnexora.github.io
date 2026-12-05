@@ -1,6 +1,11 @@
 // newest first. d = date or "Day N", t = title, x = text
 // optional: n = nation (VARN OKRAN TARVAK SARHUN PIRATES) for colour + soldier, k = tag (SEASON WAR BUILD KING ALLIANCE FALLEN)
 window.NEWS=[
+ {d:"Day 5",k:"SEASON",t:"177 soldiers now",x:"8 new soldiers joined. Varn 87 · Pirates 29 · Okran 26 · Sarhun 19 · Tarvak 16."},
+ {d:"Day 4",k:"BUILD",n:"VARN",t:"Varn plants a farm at Icewatch",x:"The most liked Varn order: more food for the biggest army."},
+ {d:"Day 4",k:"BUILD",n:"OKRAN",t:"Okran builds barracks at Scarhold",x:"Okran's capital can now train troops."},
+ {d:"Day 4",k:"BUILD",n:"TARVAK",t:"Tarvak raises a wall at Ironhoof",x:"The first wall of Tarvak."},
+ {d:"Day 4",k:"BUILD",n:"SARHUN",t:"Sarhun trains 10 archers",x:"The second mine was refused: only one mine per nation."},
  {d:"Day 4",k:"SEASON",t:"169 soldiers now",x:"48 new soldiers joined, 43 of them for Varn. Varn 83 · Pirates 29 · Okran 26 · Sarhun 16 · Tarvak 15."},
  {d:"Day 3",k:"BUILD",n:"VARN",t:"Varn raises a defense tower at Icewatch",x:"The most liked Varn order: a tower to guard the north."},
  {d:"Day 3",k:"BUILD",n:"OKRAN",t:"Okran digs a mine at Scarhold",x:"Okran's capital starts digging."},
