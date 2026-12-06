@@ -1,6 +1,17 @@
 // newest first. d = date or "Day N", t = title, x = text
 // optional: n = nation (VARN OKRAN TARVAK SARHUN PIRATES) for colour + soldier, k = tag (SEASON WAR BUILD KING ALLIANCE FALLEN)
 window.NEWS=[
+ {d:"Day 6",k:"KING",n:"VARN",t:"Varn crowns @bw911k",x:"Commander: @itz_adi0278."},
+ {d:"Day 6",k:"KING",n:"OKRAN",t:"Okran crowns @1_erfy",x:"Commander: @justshenanigans9."},
+ {d:"Day 6",k:"KING",n:"TARVAK",t:"Tarvak crowns @masked_in_black",x:"Commander: @perdanalutfi_."},
+ {d:"Day 6",k:"KING",n:"SARHUN",t:"Sarhun crowns @fjvxvbn",x:"The first sun king. No second candidate, so no commander yet."},
+ {d:"Day 6",k:"KING",n:"PIRATES",t:"The pirates follow Captain @random_guy_named_sprout",x:"First mate: @daniel8201collins."},
+ {d:"Day 5",k:"BUILD",n:"VARN",t:"Varn builds a shipyard at Frosthelm",x:"Paid with 3 Frostcrystal."},
+ {d:"Day 5",k:"BUILD",n:"OKRAN",t:"Okran builds a shipyard at Scarhold and trains 10 knights",x:"Trade with Sarhun: 3 Shadowstone for 3 Amber."},
+ {d:"Day 5",k:"BUILD",n:"SARHUN",t:"Sarhun builds a shipyard at Sunspire and trains 9 archers",x:"Every Sarhun soldier is now an archer. Trade with Okran: 3 Amber for 3 Shadowstone."},
+ {d:"Day 5",k:"BUILD",n:"TARVAK",t:"Tarvak's market refused",x:"A market costs 2 Amber + 1 Corestone. Tarvak had only 1 Amber."},
+ {d:"Day 5",k:"SEASON",n:"PIRATES",t:"Islet 5: nothing. Islet 6 is now Lil Kharos",x:"Named by @itzz.aaysh."},
+ {d:"Day 6",k:"SEASON",t:"192 soldiers now",x:"15 new soldiers joined. Varn 93 · Pirates 30 · Okran 29 · Tarvak 21 · Sarhun 19."},
  {d:"Day 5",k:"SEASON",t:"177 soldiers now",x:"8 new soldiers joined. Varn 87 · Pirates 29 · Okran 26 · Sarhun 19 · Tarvak 16."},
  {d:"Day 4",k:"BUILD",n:"VARN",t:"Varn plants a farm at Icewatch",x:"The most liked Varn order: more food for the biggest army."},
  {d:"Day 4",k:"BUILD",n:"OKRAN",t:"Okran builds barracks at Scarhold",x:"Okran's capital can now train troops."},
