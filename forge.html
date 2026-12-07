@@ -366,7 +366,7 @@ $('save').onclick=async()=>{await refresh();who();const T=myTier();
  try{await api('/rest/v1/soldiers?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:me.uid,ig:me.u,look:{pet:cur.pet,cape:cur.cape,bn:cur.bn,sym:cur.sym,aura:cur.aura,ttl:cur.ttl}})},me.tok);
   toast('✅ Saved! Your soldier is now on the map.')}catch(e){toast('Not saved: '+e.message,true)}};
 if(!VIEW){who();refresh().then(who);apply()}
-else{document.body.classList.add('view');(async()=>{
+else{document.body.classList.add('view');document.body.style.visibility='hidden';(async()=>{
  await new Promise(r=>{const t=setInterval(()=>{if(window.S2){clearInterval(t);r()}},80)});await new Promise(r=>setTimeout(r,150));
  const u=VIEW.toLowerCase(),s=S2[u];['pet','cape','bn','sym','aura','ttl'].forEach(k=>cur[k]='');
  try{const so=await api('/rest/v1/soldiers?select=look&ig=eq.'+encodeURIComponent(u));if(so&&so[0])Object.assign(cur,so[0].look)}catch(e){}
@@ -379,6 +379,7 @@ else{document.body.classList.add('view');(async()=>{
  if(s&&s.s==='fell'){$('img').src='fantasmi/'+$('img').src.split('/').pop();document.body.classList.add('ghost')}
  if(tier){$('bimg').src=INFO[tier][0];$('btxt').textContent=tier}else document.querySelector('.badge').style.display='none';
  if(!cur.ttl)$('ttl').style.visibility='hidden';
+ document.body.style.visibility='visible';
  parent.postMessage({nxCard:document.body.scrollHeight},'*');
 })()}
 /* ---- share card: picture of the card for the stories ---- */

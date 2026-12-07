@@ -59,7 +59,8 @@ main{max-width:760px;margin:0 auto;padding:10px 14px 50px}
 .sol{position:absolute;height:calc(30px*var(--iz));transform:translate(-50%,-92%);cursor:pointer;user-select:none;filter:drop-shadow(0 calc(1px*var(--iz)) calc(1px*var(--iz)) #0008)}
 .btn.forge{background:linear-gradient(90deg,#ffd23f,#ffa53d);color:#141a24}
 .forgeb{display:block;width:max-content;margin:12px auto 0;padding:10px 22px;border-radius:14px;background:linear-gradient(90deg,#ffd23f,#ffa53d);color:#141a24;font-weight:700;text-decoration:none}
-.pet{position:absolute;height:calc(20px*var(--iz));transform:translate(10%,-95%);pointer-events:none;filter:drop-shadow(0 1px 1px #0008)}
+.mcape{position:absolute;width:calc(34px*var(--iz));height:calc(30px*var(--iz));transform:translate(-50%,-80%);pointer-events:none;overflow:visible}.mcape.gh{opacity:.45}.mcape:has(+ .sol.me){width:calc(72px*var(--iz));height:calc(64px*var(--iz));z-index:3;animation:cbob .8s ease-in-out infinite alternate}@keyframes cbob{to{transform:translate(-50%,-90%)}}
+.pet{position:absolute;z-index:5;height:calc(20px*var(--iz));transform:translate(10%,-95%);pointer-events:none;filter:drop-shadow(0 1px 1px #0008)}
 .pet.gh{filter:drop-shadow(0 0 3px #8fe3ff);opacity:.75}
 .fut .cpet{position:absolute;right:8%;top:44%;height:24%;z-index:2;filter:drop-shadow(0 4px 6px #0009)}
 .fut.ghost .cpet{opacity:.7;filter:drop-shadow(0 0 8px #8fe3ff) grayscale(.6)}
@@ -75,7 +76,7 @@ main{max-width:760px;margin:0 auto;padding:10px 14px 50px}
 .army{position:absolute;transform:translate(-50%,-80%) scale(var(--iz));transform-origin:50% 80%;display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:3}
 .army img{height:70px;filter:drop-shadow(0 2px 3px #000a)}
 .army b{margin-top:-6px;font-size:17px;padding:2px 10px;border-radius:10px;color:#fff;border:2px solid #fff;box-shadow:0 2px 6px #0008}
-.far .sol,.far .tag{display:none}
+.far .sol,.far .tag,.far .mcape,.far .pet{display:none}
 .isl{position:absolute;transform:translate(-50%,-50%) scale(var(--iz));background:#000c;color:#fff;font-weight:700;font-size:13px;padding:3px 8px;border-radius:9px;white-space:nowrap;border:2px solid #fff3;z-index:2;pointer-events:none}
 .isl.found{background:#c0392bdd;border-color:#fff;font-size:8px;padding:1px 5px;border-radius:6px;border-width:1px}
 .tip{position:fixed;z-index:50;pointer-events:none;transform-origin:0 0;transform:scale(.5);display:none}
@@ -261,9 +262,20 @@ const imgOf=(u,s)=>{const r=rankOf(u,s);let k=r==='king'?'king':(s.u||'footman')
 for(const [u,s] of Object.entries(S2)){const pts=SP[s.n];if(!pts)continue;const p=pts[hash(u)%pts.length];
  const d=document.createElement('img');d.className='sol'+(s.s==='fell'?' gh':'');d.src=(s.s==='fell'?'fantasmi/':'')+imgOf(u,s);d.loading='lazy';d.alt='';d.style.left=p[0]*100+'%';d.style.top=p[1]*100+'%';mi.appendChild(d);dots[u]=d}
 // supporters' looks (saved in the Forge): companion on the map and on the card
+{const C='var(--cape)';
+window.CAPE={
+ short:`<path d="M18 0 L82 0 L92 62 Q50 54 8 62 Z" fill="${C}" stroke="#0006" stroke-width="3"/>`,
+ on:`<path d="M18 0 L82 0 L100 112 Q50 98 0 112 Z" fill="${C}" stroke="#0006" stroke-width="3"/>`,
+ torn:`<path d="M18 0 L82 0 L100 106 L90 96 L82 112 L70 98 L58 113 L47 99 L36 111 L25 97 L13 109 L0 103 Z" fill="${C}" stroke="#0006" stroke-width="3"/><path d="M30 40 l8 10 M64 60 l-6 9" stroke="#0005" stroke-width="3"/>`,
+ fur:`<path d="M18 0 L82 0 L100 108 Q50 94 0 108 Z" fill="${C}" stroke="#0006" stroke-width="3"/><path d="M-2 106 q8 -10 14 -2 q8 -10 15 -2 q8 -9 15 -2 q8 -9 16 -1 q8 -9 15 -1 q8 -9 15 0 q6 -6 12 4 l0 10 q-50 -12 -102 0 Z" fill="#eee4cf" stroke="#0005" stroke-width="2.5"/>`,
+ flame:`<defs><linearGradient id="gF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0d05"/><stop offset=".55" stop-color="#c0300a"/><stop offset="1" stop-color="#ffb300"/></linearGradient></defs><path d="M18 0 L82 0 L100 104 Q50 92 0 104 Z" fill="url(#gF)" stroke="#0006" stroke-width="3"/>`+[4,20,36,52,68,84].map((x,i)=>`<path class="fl" d="M${x} 104 q6 -${14+i%3*6} 12 0 Z" fill="${i%2?'#ffd23f':'#ff7a00'}"/>`).join(''),
+ stars:`<defs><linearGradient id="gS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset="1" stop-color="#2a1a6e"/></linearGradient></defs><path d="M18 0 L82 0 L100 112 Q50 98 0 112 Z" fill="url(#gS)" stroke="#ffd23f" stroke-width="2.5"/>`+[[30,20],[60,14],[45,40],[22,62],[72,48],[56,72],[34,88],[80,86],[15,96],[64,98]].map(([x,y],i)=>`<circle class="tw" cx="${x}" cy="${y}" r="${i%3?1.6:2.6}" fill="#fff"/>`).join('')
+};}
 window.LOOKS={};
 fetch('https://vnzgkxcifvbznwwwuqwc.supabase.co/rest/v1/soldiers?select=ig,look',{headers:{apikey:'sb_publishable_pSoxkHmbFVyC_4C7DH8PHQ_lbn0K3KC'}}).then(r=>r.ok?r.json():[]).then(rows=>{
+ setTimeout(()=>{if($('q').value&&$('r').innerHTML&&LOOKS[$('q').value.trim().replace(/^@/,'').toLowerCase()])$('f').requestSubmit()},0);
  for(const r of rows){LOOKS[r.ig]=r.look||{};const d=dots[r.ig],pet=(r.look||{}).pet;
+  const cp=(r.look||{}).cape;if(d&&cp&&CAPE[cp]){const n=(S2[r.ig]||{}).n;const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('viewBox','-20 -8 140 124');sv.setAttribute('class','mcape'+(d.classList.contains('gh')?' gh':''));sv.style.setProperty('--cape',`color-mix(in srgb, ${n==='PIRATES'?'#c0392b':(COL[n]||'#555')} 55%, #000)`);sv.innerHTML=CAPE[cp];sv.style.left=d.style.left;sv.style.top=d.style.top;mi.insertBefore(sv,d)}
   if(d&&pet){const e=document.createElement('img');e.className='pet'+(d.classList.contains('gh')?' gh':'');e.src='compagni/'+pet+'.png';e.alt='';e.style.left=d.style.left;e.style.top=d.style.top;mi.appendChild(e)}}}).catch(()=>{});
 // islets: ❓ until the pirates find and name them
 for(const i of (window.ISLETS||[])){const e=document.createElement('div');e.className='isl'+(i.name?' found':'');e.style.left=i.x*100+'%';e.style.top=i.y*100+'%';e.textContent=i.name?'⚓ '+i.name:'❓';mi.appendChild(e)}
@@ -304,7 +316,7 @@ const cardHTML=(name,s)=>{const SB=(window.SUBS||{})[name],r=rankOf(name,s),c=s.
 // hover (or tap) a soldier: small preview of his card; click opens the full card
 const tip=document.createElement('div');tip.className='tip';document.body.appendChild(tip);
 for(const [u,d] of Object.entries(dots))d.dataset.u=u;
-mi.addEventListener('pointerover',e=>{const u=e.target.dataset&&e.target.dataset.u;if(!u||e.pointerType==='touch')return;tip.innerHTML=cardHTML(u,S2[u]);tip.style.display='block'});
+mi.addEventListener('pointerover',e=>{const u=e.target.dataset&&e.target.dataset.u;if(!u||e.pointerType==='touch')return;const lk=(window.LOOKS||{})[u];if(lk&&['pet','cape','bn','aura','ttl'].some(k=>lk[k])){if(tip.dataset.u!==u){tip.dataset.u=u;tip.innerHTML=`<div style="width:300px;height:422px;overflow:hidden;border-radius:20px"><iframe class="cardf" style="width:300px;height:500px;pointer-events:none" src="forge.html?view=${encodeURIComponent(u)}"></iframe></div>`}}else{tip.dataset.u='';tip.innerHTML=cardHTML(u,S2[u])}tip.style.display='block'});
 mi.addEventListener('pointermove',e=>{if(tip.style.display!=='block')return;const W=innerWidth,x=e.clientX+16,y=e.clientY+16;tip.style.left=Math.min(x,W-150)+'px';tip.style.top=Math.min(y,innerHeight-210)+'px'});
 mi.addEventListener('pointerout',e=>{if(e.target.dataset&&e.target.dataset.u)tip.style.display='none'});
 let downAt=null;mi.addEventListener('pointerdown',e=>downAt=[e.clientX,e.clientY]);
