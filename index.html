@@ -57,6 +57,13 @@ main{max-width:760px;margin:0 auto;padding:10px 14px 50px}
 .mapin img.base{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
 .mapin{--iz:1}
 .sol{position:absolute;height:calc(30px*var(--iz));transform:translate(-50%,-92%);cursor:pointer;user-select:none;filter:drop-shadow(0 calc(1px*var(--iz)) calc(1px*var(--iz)) #0008)}
+.btn.forge{background:linear-gradient(90deg,#ffd23f,#ffa53d);color:#141a24}
+.forgeb{display:block;width:max-content;margin:12px auto 0;padding:10px 22px;border-radius:14px;background:linear-gradient(90deg,#ffd23f,#ffa53d);color:#141a24;font-weight:700;text-decoration:none}
+.pet{position:absolute;height:calc(20px*var(--iz));transform:translate(10%,-95%);pointer-events:none;filter:drop-shadow(0 1px 1px #0008)}
+.pet.gh{filter:drop-shadow(0 0 3px #8fe3ff);opacity:.75}
+.fut .cpet{position:absolute;right:8%;top:44%;height:24%;z-index:2;filter:drop-shadow(0 4px 6px #0009)}
+.fut.ghost .cpet{opacity:.7;filter:drop-shadow(0 0 8px #8fe3ff) grayscale(.6)}
+.fut.aura .pic{filter:drop-shadow(0 0 14px var(--c)) drop-shadow(0 0 28px #ffd23f88)}
 .sol.gh{background:none!important;filter:drop-shadow(0 0 1px #0b3a66) drop-shadow(0 0 1px #0b3a66) drop-shadow(0 0 5px #8fe3ff);animation:gbob 2.6s ease-in-out infinite}
 @keyframes gbob{50%{margin-top:-4px}}
 .fut.ghost{--c:#8fe3ff!important}.fut.ghost .in{background:linear-gradient(160deg,#1c2d3d,#0d141d)!important}.fut.ghost .pic{filter:drop-shadow(0 0 10px #8fe3ffaa) drop-shadow(0 0 22px #8fe3ff66);animation:gbob 2.6s ease-in-out infinite}
@@ -140,6 +147,8 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:18px}footer b{c
   <h2>Keep Nexora alive</h2>
   <p>Every map, every battle and every video takes hours of work, every single day. If you enjoy the war, you can support it on Ko-fi. It never buys power in the game: no pay-to-win, ever.</p>
   <a class="btn kofi" href="https://ko-fi.com/crownofnexora/tiers" target="_blank" rel="noopener">Support on Ko-fi</a>
+  <a class="btn forge" href="forge.html">⚒️ Forge your soldier</a>
+  <p class="note">Guardians, Lords and Legends design their soldier: companion, cape, banner, aura. Everyone sees it on the map.</p>
  </div>
  <div class="sup">
   <h2>Contacts</h2>
@@ -177,6 +186,11 @@ const imgOf=(u,s)=>{const r=rankOf(u,s);let k=r==='king'?'king':(s.u||'footman')
  if(s.n==='PIRATES')k={footman:'deckhand',king:'captain',knight:'deckhand',archer:'deckhand'}[k]||k;return ''+s.n.toLowerCase()+'-'+k+'.png'};
 for(const [u,s] of Object.entries(S2)){const pts=SP[s.n];if(!pts)continue;const p=pts[hash(u)%pts.length];
  const d=document.createElement('img');d.className='sol'+(s.s==='fell'?' gh':'');d.src=(s.s==='fell'?'fantasmi/':'')+imgOf(u,s);d.loading='lazy';d.alt='';d.style.left=p[0]*100+'%';d.style.top=p[1]*100+'%';mi.appendChild(d);dots[u]=d}
+// supporters' looks (saved in the Forge): companion on the map and on the card
+window.LOOKS={};
+fetch('https://vnzgkxcifvbznwwwuqwc.supabase.co/rest/v1/soldiers?select=ig,look',{headers:{apikey:'sb_publishable_pSoxkHmbFVyC_4C7DH8PHQ_lbn0K3KC'}}).then(r=>r.ok?r.json():[]).then(rows=>{
+ for(const r of rows){LOOKS[r.ig]=r.look||{};const d=dots[r.ig],pet=(r.look||{}).pet;
+  if(d&&pet){const e=document.createElement('img');e.className='pet'+(d.classList.contains('gh')?' gh':'');e.src='compagni/'+pet+'.png';e.alt='';e.style.left=d.style.left;e.style.top=d.style.top;mi.appendChild(e)}}}).catch(()=>{});
 // islets: ❓ until the pirates find and name them
 for(const i of (window.ISLETS||[])){const e=document.createElement('div');e.className='isl'+(i.name?' found':'');e.style.left=i.x*100+'%';e.style.top=i.y*100+'%';e.textContent=i.name?'⚓ '+i.name:'❓';mi.appendChild(e)}
 // far view: one army per nation, with its number
@@ -205,9 +219,10 @@ addEventListener('popstate',e=>{if(!(e.state&&e.state.u))resetView()});
 // find your soldier
 const cardHTML=(name,s)=>{const SB=(window.SUBS||{})[name],r=rankOf(name,s),c=s.n==='PIRATES'?'#c0392b':COL[s.n],unit=r==='king'?(s.n==='PIRATES'?'Captain':'King'):(s.n==='PIRATES'&&!(s.u&&s.u!=='footman')?'Deckhand':(UNIT[s.u||'footman']||'Footman'));
  const rk=s.n==='PIRATES'&&r==='king'?['CPT','Captain']:RANK[r];
- return `<div class="fut ${SB||''}${s.s==='fell'?' ghost':''}" style="--c:${c}"><div class="in">
+ const LK=(window.LOOKS||{})[name]||{};
+ return `<div class="fut ${SB||''}${s.s==='fell'?' ghost':''}${LK.aura?' aura':''}" style="--c:${c}"><div class="in">
    <div class="rk"><b>${rk[0]}</b><span>${esc(rk[1].toUpperCase())}</span></div><div class="nt">${esc((NAME[s.n]||s.n).toUpperCase())}</div>${SB?`<div class="sub"><img src="scudo-${SB.toLowerCase()}.png" alt=""><span>${SB}</span></div>`:''}
-   <img class="pic" src="${s.s==='fell'?'fantasmi/':''}${imgOf(name,s)}" alt="">
+   <img class="pic" src="${s.s==='fell'?'fantasmi/':''}${imgOf(name,s)}" alt="">${LK.pet?`<img class="cpet" src="compagni/${esc(LK.pet)}.png" alt="">`:''}
    <div class="nm">@${esc(name)}</div><div class="ln"></div>
    <div class="st"><span><b>${esc(unit)}</b></span><span><b>${s.s==='alive'?'ALIVE':'FELL'}</b></span>
    <span><b>D${esc(s.day||1)}</b>joined</span><span><b>${(ST.nations[s.n]||{}).s||0}</b>allies</span></div>
@@ -223,7 +238,7 @@ mi.addEventListener('click',e=>{const u=e.target.dataset&&e.target.dataset.u;if(
 $('f').onsubmit=e=>{e.preventDefault();const name=$('q').value.trim().replace(/^@/,'').toLowerCase();const box=$('r');if(!name){box.style.display='none';return}
  document.querySelectorAll('.sol.me').forEach(d=>d.classList.remove('me'));document.querySelectorAll('.tag').forEach(t=>t.remove());
  const s=S2[name];const SB=(window.SUBS||{})[name];
- if(s){box.className='result';box.innerHTML=cardHTML(name,s)+'<button class="back" type="button">← Back to the map</button>';box.querySelector('.back').onclick=()=>$('zr').onclick();
+ if(s){box.className='result';box.innerHTML=cardHTML(name,s)+'<a class="forgeb" href="forge.html">⚒️ Forge your soldier</a><button class="back" type="button">← Back to the map</button>';box.querySelector('.back').onclick=()=>$('zr').onclick();
   if(!(history.state&&history.state.u===name))history.pushState({u:name},'','?u='+encodeURIComponent(name));
   const d=dots[name];if(d){d.classList.add('me');const t=document.createElement('div');t.className='tag';t.textContent='@'+name;t.style.left=d.style.left;t.style.top=d.style.top;mi.appendChild(t);flyTo(parseFloat(d.style.left)/100,parseFloat(d.style.top)/100)}}
  else{box.className='result plain';box.innerHTML=`<div class="who">@${esc(name)}</div><span class="badge none">NOT ENLISTED YET</span><div class="note">${ST.day?'Comment your nation under today\'s video to join the war.':'Season 2 has started. Comment a nation under our latest video to join.'}</div>`}

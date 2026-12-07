@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexora · Forge your soldier</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffd23f;--ink:#11151c;--card:#4f9dff;--armor:#4ab3ff;--cape:#c0392b;--aura:#ffd23f}
+*{box-sizing:border-box}body{margin:0;background:#0d1117;color:#e8ecf3;font-family:Fredoka,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 60px}
+h1{margin:0;text-align:center;font-size:34px}.k{color:var(--gold);letter-spacing:6px;text-align:center;font-weight:700;font-size:15px}
+.sub{text-align:center;color:#9aa6b8;margin:6px 0 20px}
+.grid{display:grid;grid-template-columns:330px 1fr;gap:22px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+/* card */
+.fut{position:relative;width:300px;height:420px;margin:0 auto;border-radius:26px;padding:4px;background:linear-gradient(160deg,var(--gold),#a77a10 60%,var(--gold))}
+.fut .in{position:relative;height:100%;border-radius:22px;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--card) 70%,#fff 10%),var(--card) 55%,color-mix(in srgb,var(--card) 60%,#000));overflow:hidden;display:flex;flex-direction:column;align-items:center}
+.fut .in::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#fff1 0 2px,transparent 2px 14px)}
+.rk{position:absolute;left:16px;top:14px;text-align:center;line-height:1;z-index:3}.rk b{display:block;font-size:28px}.rk span{font-size:12px;font-weight:700;letter-spacing:1px}
+.nt{position:absolute;right:14px;top:16px;font-size:13px;font-weight:700;background:#0005;padding:3px 9px;border-radius:9px;z-index:3;letter-spacing:1px}
+.badge{position:absolute;right:12px;top:46px;z-index:3;text-align:center;font-size:11px;font-weight:700}.badge img{width:52px;display:block;filter:drop-shadow(0 3px 4px #000a)}
+.hero{position:relative;height:240px;width:200px;margin-top:34px;z-index:2}
+.hero .aura{--as:290px}.aura{position:absolute;left:50%;top:54%;width:var(--as,230px);height:var(--as,230px);transform:translate(-50%,-50%);pointer-events:none}
+.aura>*{position:absolute;inset:0;border-radius:50%}
+.a-glow{background:radial-gradient(var(--aura),transparent 64%);animation:pulse 1.6s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(.92);opacity:.7}to{transform:scale(1.1);opacity:1}}
+.a-rays{background:repeating-conic-gradient(var(--aura) 0 7deg,transparent 7deg 30deg);-webkit-mask:radial-gradient(#000 18%,transparent 66%);mask:radial-gradient(#000 18%,transparent 66%);animation:spin 9s linear infinite;opacity:.75}
+@keyframes spin{to{transform:rotate(360deg)}}
+.aura>.a-sp{top:auto;right:auto;width:calc(var(--as,230px)*.035);height:calc(var(--as,230px)*.035);border-radius:50%;background:#fff;box-shadow:0 0 6px 2px var(--aura);bottom:18%;animation:rise var(--d) ease-in infinite;animation-delay:var(--dl);opacity:0}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(calc(var(--as,230px)*-.62)) scale(1.1);opacity:0}}
+.aura>.a-fl{top:auto;right:auto;bottom:6%;width:calc(var(--as,230px)*.2);height:calc(var(--as,230px)*.42);border-radius:50% 50% 45% 45%/70% 70% 30% 30%;background:radial-gradient(ellipse at 50% 80%,#fff 0,var(--aura) 35%,transparent 70%);filter:blur(1px);transform-origin:50% 100%;animation:flick var(--d) ease-in-out infinite alternate;animation-delay:var(--dl);opacity:.9}
+@keyframes flick{0%{transform:scaleY(.75) skewX(-6deg)}100%{transform:scaleY(1.15) skewX(6deg)}}
+.aura>.a-bolt{border-radius:0;background:none;opacity:0;animation:zap 2.2s steps(1) infinite;animation-delay:var(--dl)}
+.a-bolt svg{width:100%;height:100%}
+@keyframes zap{0%,8%,14%{opacity:1}4%,10%,18%,100%{opacity:0}}
+.a-ring{inset:12%!important;border:calc(var(--as,230px)*.012) solid var(--aura);box-shadow:0 0 14px var(--aura),inset 0 0 14px var(--aura);animation:pulse 1.2s ease-in-out infinite alternate;opacity:.8}
+.ch button[data-t],.tiles button[data-t]{position:relative}.ch button[data-t]::after,.tiles button[data-t]::after{content:attr(data-t);position:absolute;right:-6px;top:-8px;font-size:10px;font-weight:700;padding:1px 5px;border-radius:7px;background:#3a4558;color:#fff}
+.tiles button[data-t=LORD]::after,.ch button[data-t=LORD]::after{background:#7b4dd6}.tiles button[data-t=LEGEND]::after,.ch button[data-t=LEGEND]::after{background:linear-gradient(90deg,#ffd23f,#ff8a00);color:#11151c}
+.hero svg.cape{position:absolute;left:14px;top:66px;width:172px;height:176px;opacity:var(--capeOn)}
+.layer{position:absolute;left:50%;bottom:0;height:230px;transform:translateX(-50%)}
+.tint{position:absolute;left:50%;bottom:0;height:230px;transform:translateX(-50%);background:var(--armor);mix-blend-mode:color;-webkit-mask-size:100% 100%;mask-size:100% 100%;opacity:var(--armorOn)}
+.pet{position:absolute;right:-34px;bottom:-2px;width:92px;filter:drop-shadow(0 4px 4px #0008);animation:bob 1s ease-in-out infinite alternate}
+.emb{position:absolute;left:4px;bottom:62px;width:56px;height:56px;border-radius:50%;background:#0007;border:3px solid var(--gold);display:grid;place-items:center;font-size:30px}
+@keyframes bob{to{transform:translateY(-6px)}}
+.fire{position:absolute;right:-34px;bottom:-2px;width:92px;height:93px;font-size:92px;pointer-events:none;display:none;z-index:5;animation:bob 1s ease-in-out infinite alternate}
+.fire i{position:absolute;left:2%;top:36%;width:24%;height:24%;border-radius:50%;background:radial-gradient(#fff8d0 0,#ffc21a 35%,#ff5a00 65%,transparent 72%);filter:drop-shadow(0 0 .04em #ff7a00);opacity:0;animation:breath 3s ease-out infinite;animation-delay:var(--dl)}
+@keyframes breath{0%{opacity:0;transform:translate(0,0) scale(.3)}4%{opacity:1}26%{opacity:.95;transform:translate(var(--tx),var(--ty)) scale(var(--s))}32%,100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(calc(var(--s)*1.2))}}
+.fire b{position:absolute;left:0;top:30%;width:40%;height:40%;border-radius:50%;background:radial-gradient(#ffb30088,transparent 70%);opacity:0;animation:charge 3s ease-in infinite}
+@keyframes charge{0%,70%{opacity:0}92%{opacity:1}100%{opacity:0}}
+.magic{position:absolute;right:-34px;bottom:-2px;width:92px;height:101px;font-size:92px;pointer-events:none;display:none;z-index:5;animation:bob 1s ease-in-out infinite alternate}
+.magic b{position:absolute;left:0;top:-9%;width:28%;height:24%;border-radius:50%;background:radial-gradient(#fff,#ffe58a 30%,transparent 70%);animation:hglow 1.4s ease-in-out infinite alternate}
+@keyframes hglow{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.25)}}
+.magic i{position:absolute;left:10%;top:-2%;width:.2em;height:.2em;background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 2px var(--c));opacity:0;animation:star 2.4s ease-out infinite;animation-delay:var(--dl)}
+@keyframes star{0%{opacity:0;transform:translate(0,0) scale(.4) rotate(0)}10%{opacity:1}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(1.4) rotate(180deg)}}
+.me .magic{width:34px;height:38px;right:-26px;font-size:34px}
+svg.cape,svg.bn{overflow:visible}.cape.sway{transform-origin:50% 0;animation:sway 1.8s ease-in-out infinite alternate}
+@keyframes sway{from{transform:skewX(-3deg) scaleY(.98)}to{transform:skewX(3deg) scaleY(1.02)}}
+.cape .tw{animation:tw 1.4s ease-in-out infinite alternate}.cape .tw:nth-child(2n){animation-delay:.7s}
+@keyframes tw{from{opacity:.2}to{opacity:1}}
+.cape .fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick .35s ease-in-out infinite alternate}.cape .fl:nth-child(2n){animation-delay:.17s}
+.bn{position:absolute;left:0;top:-50px;width:200px;height:290px;overflow:visible;display:none}
+.me .bn{top:-15px;width:60px;height:87px}
+.bn .flag{transform-box:fill-box;transform-origin:0 0;animation:wave 1.6s ease-in-out infinite alternate}
+@keyframes wave{from{transform:skewY(-4deg) scaleX(.96)}to{transform:skewY(3deg) scaleX(1.03)}}
+.bn.gold .flag{filter:drop-shadow(0 0 4px #ffd23f)}
+.me .fire{width:34px;height:34px;right:-26px;font-size:34px}
+.nm{z-index:2;margin-top:4px;font-size:22px;font-weight:700;text-shadow:0 2px 4px #000a}
+.ttl{z-index:2;font-size:14px;font-weight:700;color:var(--gold);letter-spacing:1px;margin-top:-2px}
+.ln{z-index:2;width:70%;height:2px;background:#fff6;margin:6px 0}
+.st{z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;font-size:14px;font-weight:600}.st b{font-size:16px;margin-right:5px}
+/* controls */
+.panel{background:#161c26;border:2px solid #222b3a;border-radius:20px;padding:18px}
+.row{margin-bottom:16px}.row h3{margin:0 0 8px;font-size:17px}.row h3 small{color:#9aa6b8;font-weight:500}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{font:inherit;font-weight:600;font-size:15px;border:3px solid #2a3344;background:#0b0f15;color:#e8ecf3;border-radius:14px;padding:7px 12px;cursor:pointer;min-width:46px}
+.pets button{padding:4px!important;width:64px;height:64px}.pets button img{width:100%;height:100%;object-fit:contain}
+.ch button.sw{width:44px;height:44px;padding:0;border-radius:50%}
+.ch button.on{border-color:var(--gold);box-shadow:0 0 0 2px #ffd23f55}
+.price{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding:14px;border-radius:16px;background:linear-gradient(90deg,#2a1f05,#3b2a06);border:2px solid #6b5212}
+.price b{font-size:22px;color:var(--gold)}.price a{background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none;padding:12px 18px;border-radius:14px}
+/* map */
+.map{position:relative;margin-top:24px;height:340px;border-radius:20px;overflow:hidden;border:3px solid #222b3a;background:url(map-s2-hd.jpg) 30% 20%/260%}
+.map h4{position:absolute;left:14px;top:10px;margin:0;background:#000a;padding:5px 12px;border-radius:12px;font-size:15px;z-index:3}
+.dot{position:absolute;height:30px;transform:translate(-50%,-92%);filter:drop-shadow(0 1px 1px #0008)}
+.me{position:absolute;left:52%;top:62%;transform:translate(-50%,-92%);z-index:4;width:60px;height:72px}
+.me .layer,.me .tint{height:68px}.me .aura{--as:100px}
+.me .pet{width:34px;right:-26px;bottom:-2px}
+.me svg.cape{position:absolute;left:4px;top:19px;width:52px;height:53px;opacity:var(--capeOn)}
+.me .tag{position:absolute;left:50%;top:-24px;transform:translateX(-50%);white-space:nowrap;background:var(--gold);color:var(--ink);font-weight:700;font-size:12px;padding:2px 8px;border-radius:9px}
+.note{color:#9aa6b8;font-size:14px;text-align:center;margin-top:10px}
+
+/* ===== v2 layout ===== */
+html,body{overflow-x:hidden}body{background:radial-gradient(1200px 600px at 20% -10%,color-mix(in srgb,var(--glow,#4f9dff) 22%,transparent),transparent 60%),radial-gradient(900px 500px at 100% 0,#ffd23f14,transparent 60%),#0b0e14;min-height:100vh}
+.wrap{max-width:1120px;padding:18px 16px 120px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.logo{font-weight:700;letter-spacing:5px;color:var(--gold);font-size:14px}.top a{color:#9aa6b8;text-decoration:none;font-size:14px}
+h1{font-size:44px;line-height:1.05;margin:6px 0 4px;text-align:left}h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),#ff9a3d);-webkit-background-clip:text;color:transparent}
+.sub{text-align:left;margin:0 0 18px;font-size:16px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.tier{position:relative;display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:#141a24;border:2px solid #222b3a;transition:.25s}
+.tier img{width:46px;filter:drop-shadow(0 3px 4px #000a)}.tier b{display:block;font-size:17px;letter-spacing:1px}.tier span{display:block;font-size:13px;color:#9aa6b8;line-height:1.25}
+.tier i{position:absolute;right:12px;top:10px;font-style:normal;font-weight:700;color:var(--gold);font-size:15px}
+.tier.need{border-color:var(--gold);background:linear-gradient(135deg,#2a2208,#141a24 70%);box-shadow:0 0 0 3px #ffd23f22,0 10px 30px #0008;transform:translateY(-2px)}
+.tier.need::after{content:"YOUR SOLDIER";position:absolute;left:14px;top:-10px;font-size:10px;font-weight:700;letter-spacing:1px;background:var(--gold);color:#11151c;padding:2px 7px;border-radius:7px}
+.grid{grid-template-columns:340px 1fr;gap:26px;align-items:start}
+.left{position:sticky;top:14px}
+.acts{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.acts button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:14px;padding:10px 16px;cursor:pointer;background:#1c2432;color:#e8ecf3;box-shadow:inset 0 -3px 0 #0006}
+.acts button:hover{background:#263043}.acts .soon{opacity:.55;cursor:default}
+.map{height:230px;margin-top:16px}
+.panel{background:#121821cc;backdrop-filter:blur(6px);padding:0;overflow:hidden}
+.tabs{display:flex;gap:6px;padding:12px;border-bottom:2px solid #1f2836;overflow-x:auto;scrollbar-width:none}
+.tabs button{font:inherit;font-weight:700;font-size:15px;white-space:nowrap;border:0;background:transparent;color:#9aa6b8;padding:9px 14px;border-radius:12px;cursor:pointer}
+.tabs button.on{background:#1f2836;color:#fff;box-shadow:inset 0 -3px 0 var(--gold)}
+.pane{display:none;padding:18px}.pane.on{display:block}
+.pane h3{margin:0 0 4px;font-size:20px}.pane p.h{margin:0 0 14px;color:#9aa6b8;font-size:14px}
+.pane h4{margin:18px 0 10px;font-size:15px;color:#c8d0dc}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.tiles button{position:relative;font:inherit;font-weight:600;font-size:13px;color:#e8ecf3;background:#0b0f15;border:3px solid #232c3b;border-radius:16px;padding:8px 4px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .12s}
+.tiles button:hover{transform:translateY(-2px);border-color:#3a4558}
+.tiles button.on{border-color:var(--gold);box-shadow:0 0 0 3px #ffd23f33;background:#17140a}
+.tiles .pv{width:64px;height:64px;display:grid;place-items:center;position:relative}
+.tiles .pv img{max-width:64px;max-height:64px}
+.tiles .pv svg{width:64px;height:64px;overflow:visible}
+.tiles .pv .aura{--as:62px;top:50%}
+.tiles .none{font-size:26px;color:#4a5568}
+.tiles button[data-t]::after{right:6px;top:6px}
+.tiles .pv .fire,.tiles .pv .magic{display:none!important}
+.buy{position:fixed;left:0;right:0;bottom:0;z-index:20;background:linear-gradient(0deg,#0b0e14 60%,#0b0e1400);padding:18px 16px 14px}
+.buy .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;border-radius:20px;background:linear-gradient(90deg,#2a1f05,#3b2a06);border:2px solid #6b5212;box-shadow:0 10px 30px #000a}
+.buy img{width:44px}.buy .l{display:flex;gap:12px;align-items:center}.buy small{display:block;color:#e7d6a3;font-size:13px}.buy b{font-size:21px;color:var(--gold)}
+.buy a{background:var(--gold);color:#11151c;font-weight:700;text-decoration:none;padding:13px 20px;border-radius:14px;white-space:nowrap;box-shadow:inset 0 -4px 0 #0003}
+/* login */
+.who{display:flex;align-items:center;gap:10px}
+.who button,.lg button.pri{font:inherit;font-weight:700;border:0;border-radius:12px;padding:9px 14px;cursor:pointer;background:var(--gold);color:#11151c}
+.who .me2{display:flex;align-items:center;gap:8px;background:#161c26;border:2px solid #263043;border-radius:14px;padding:5px 10px 5px 6px;font-weight:700;font-size:14px}
+.who .me2 img{width:26px}.who .me2 small{color:#9aa6b8;font-weight:600}.who .out{background:#1f2836;color:#9aa6b8;padding:7px 10px}
+.mask{position:fixed;inset:0;background:#000b;backdrop-filter:blur(4px);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}.mask.on{display:flex}
+.lg{width:100%;max-width:400px;background:#121821;border:2px solid #2a3344;border-radius:24px;padding:24px;box-shadow:0 30px 80px #000c;position:relative}
+.lg h2{margin:0 0 4px;font-size:26px}.lg p{margin:0 0 16px;color:#9aa6b8;font-size:14px}
+.lg .x{position:absolute;right:14px;top:12px;background:none;border:0;color:#9aa6b8;font-size:22px;cursor:pointer}
+.lg label{display:block;font-size:13px;font-weight:700;color:#c8d0dc;margin:12px 0 6px}
+.lg .f{display:flex;align-items:center;background:#0b0f15;border:2px solid #2a3344;border-radius:14px;padding:0 12px}.lg .f:focus-within{border-color:var(--gold)}
+.lg .f span{color:#7d889a;font-weight:700}.lg input{flex:1;font:inherit;font-size:16px;background:none;border:0;color:#fff;padding:12px 6px;outline:none}
+.lg .warn{margin-top:10px;background:#3a0f14;border:2px solid #7a1e2a;color:#ffb3bd;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:600}
+.lg .warn b{color:#fff}
+.lg button.pri{width:100%;margin-top:16px;padding:14px;font-size:17px}
+.lg .sw{text-align:center;margin-top:12px;font-size:14px;color:#9aa6b8}.lg .sw a{color:var(--gold);cursor:pointer;font-weight:700}
+.lg .err{color:#ff8a9a;font-size:13px;font-weight:600;min-height:18px;margin-top:8px}
+.tiles button.lock .pv,.tiles button.lock>span{opacity:.45}.tiles button.lock::before{content:"🔒";position:absolute;left:6px;top:4px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,30px);opacity:0;background:#16331f;border:2px solid #2f7a45;color:#c9f5d6;font-weight:700;padding:12px 18px;border-radius:14px;z-index:60;transition:.3s;max-width:90vw;text-align:center}
+.toast.on.bad{background:#3a1f05;border-color:#8a5a12;color:#ffe2a8}.toast.on{opacity:1;transform:translate(-50%,0)}
+.save{display:none}.logged .save{display:inline-block}.logged .acts .soon{display:none}
+.acts .save{background:linear-gradient(90deg,var(--gold),#ffb13b);color:#11151c}
+@media(max-width:760px){h1{font-size:32px}.sub{font-size:14px}
+.grid{grid-template-columns:minmax(0,1fr);gap:16px}.left{position:static}.map{display:none}
+.tiers{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tier{flex-direction:column;gap:4px;padding:10px 6px;text-align:center}.tier img{width:34px}.tier b{font-size:13px}.tier span{display:none}.tier i{position:static;font-size:13px}
+.tier.need::after{left:50%;transform:translateX(-50%);font-size:9px;white-space:nowrap}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}.tiles .pv{width:54px;height:54px}.tiles .pv img{max-width:54px;max-height:54px}.tiles .pv svg{width:54px;height:54px}
+.buy{padding:10px}.buy .in{padding:10px 12px}.buy img{width:34px}.buy b{font-size:16px}.buy small{font-size:11px}.buy a{padding:11px 12px;font-size:14px}}
+</style></head><body><div class="wrap">
+<div class="top"><div class="logo">⚔ CROWN OF NEXORA</div><div class="who" id="who"></div></div>
+<h1>Forge your <em>soldier</em></h1>
+<div class="sub">Supporters design their own soldier. Everyone sees it on your card and on the map. <b>No power, only style.</b></div>
+<div class="tiers">
+ <div class="tier" data-tier="GUARDIAN"><img src="scudo-guardian.png" alt=""><div><b>GUARDIAN</b><span>Companion, cape, banner, aura · basic pieces</span></div><i>$1.99</i></div>
+ <div class="tier" data-tier="LORD"><img src="scudo-lord.png" alt=""><div><b>LORD</b><span>Every normal piece + spoilers + Lords lounge</span></div><i>$4.99</i></div>
+ <div class="tier" data-tier="LEGEND"><img src="scudo-legend.png" alt=""><div><b>LEGEND</b><span>Animated legend pieces + your statue</span></div><i>$14.99</i></div>
+</div>
+<div class="grid">
+ <div class="left">
+  <div class="fut"><div class="in">
+   <div class="rk"><b>SLD</b><span>SOLDIER</span></div><div class="nt" id="nt">VARN</div>
+   <div class="badge"><img id="bimg" src="scudo-guardian.png" alt=""><span id="btxt">GUARDIAN</span></div>
+   <div class="hero" id="hero">
+    <div class="aura" id="aura"></div>
+    <svg class="cape" viewBox="0 0 100 115"></svg>
+    <svg class="bn" viewBox="0 -50 200 290"></svg><img class="layer" id="img" src="varn-footman.png" alt=""><div class="tint" id="tint"></div>
+    <img class="pet" id="pet" alt=""><div class="fire" id="fire"></div><div class="magic" id="magic"></div>
+   </div>
+   <div class="nm" id="cardname">@your_name</div><div class="ttl" id="ttl">THE UNBREAKABLE</div><div class="ln"></div>
+   <div class="st"><span><b id="sU">Footman</b></span><span><b id="sS">ALIVE</b></span><span><b id="sD">D1</b>joined</span><span><b id="sA">93</b>allies</span></div>
+  </div></div>
+  <div class="acts"><button id="rnd">🎲 Random</button><button class="save" id="save">💾 Save my soldier</button><button class="soon" title="Coming at launch">📸 Share card</button></div>
+  <div class="map"><h4>You on the map</h4><div id="dots"></div>
+   <div class="me" id="me"><div class="aura" id="maura"></div><svg class="cape" viewBox="0 0 100 115"></svg><svg class="bn" viewBox="0 -50 200 290"></svg><img class="layer" src="varn-footman.png" alt="" id="mimg"><div class="tint" id="mtint"></div><img class="pet" id="mpet" alt=""><div class="fire" id="mfire"></div><div class="magic" id="mmagic"></div><div class="tag">@your_name</div></div>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="tabs" id="tabs"><button data-p="pet" class="on">🐾 Companion</button><button data-p="cape">🧣 Cape</button><button data-p="bn">🚩 Banner</button><button data-p="aura">✨ Aura</button><button data-p="ttl">🏷️ Title</button><button data-p="nation">🗺️ Nation</button></div>
+  <div class="pane on" data-p="pet"><h3>Companion</h3><p class="h">Two from each land. Legend companions are animated.</p><div class="tiles" data-k="pet"></div></div>
+  <div class="pane" data-p="cape"><h3>Cape</h3><p class="h">In your nation's colour. Legend capes move.</p><div class="tiles" data-k="cape"></div></div>
+  <div class="pane" data-p="bn"><h3>Banner</h3><p class="h">Carried on your back. Pick the shape, then your symbol.</p><div class="tiles" data-k="bn"></div><h4>Symbol</h4><div class="tiles" data-k="sym"></div></div>
+  <div class="pane" data-p="aura"><h3>Aura</h3><p class="h">In your nation's colour. Gold is Legend only.</p><div class="tiles" data-k="aura"></div></div>
+  <div class="pane" data-p="ttl"><h3>Title</h3><p class="h">Shown under your name.</p><div class="tiles" data-k="ttl"></div></div>
+  <div class="pane" data-p="nation"><h3>Nation</h3><p class="h">Preview only: your soldier stays in the nation you joined.</p><div class="tiles" data-k="nation"></div></div>
+ </div>
+</div></div>
+<div class="mask" id="mask"><div class="lg">
+ <button class="x" id="lx">✕</button>
+ <h2 id="lt">Log in</h2><p id="lp">Find your soldier and dress him up.</p>
+ <label>Your Instagram name</label><div class="f"><span>@</span><input id="lu" autocomplete="username" placeholder="your_name"></div>
+ <label>Nexora password</label><div class="f"><input id="lw" type="password" autocomplete="new-password" placeholder="••••••••"></div>
+ <div class="warn">⚠️ <b>NOT your Instagram password.</b> Make a new one, only for Nexora. We will never ask for your Instagram password.</div>
+ <div class="err" id="le"></div>
+ <button class="pri" id="lgo">Log in</button>
+ <div class="sw" id="lsw">New here? <a id="lsa">Create your account</a></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<div class="buy"><div class="in"><div class="l"><img id="buyimg" src="scudo-guardian.png" alt=""><div><small id="buysm">This soldier needs</small><b id="buyb">GUARDIAN · $1.99 / month</b></div></div><a id="buya" href="https://ko-fi.com/crownofnexora">Become a Guardian</a></div></div>
+<script src="masks.js"></script>
+<script>
+const R=document.documentElement.style,$=id=>document.getElementById(id);
+const COL={varn:'#4f9dff',okran:'#b06bff',tarvak:'#43c463',sarhun:'#ffa53d',pirates:'#ff5a4a'};
+const DARK={varn:'#2c5aa0',okran:'#5b2f99',tarvak:'#1e7a3a',sarhun:'#b0641a',pirates:'#9e2a22'};
+const SPR=(n,u)=>n==='pirates'?'pirates-'+(u==='musketeer'?'musketeer':u==='crossbow'?'crossbow':'deckhand')+'.png':n+'-'+(u==='archer'||u==='knight'?u:'footman')+'.png';
+const UNAME={archer:'Archer',knight:'Knight',musketeer:'Musketeer',crossbow:'Crossbow',f:'Footman'};
+const OPT={
+ nation:[['VARN','varn'],['OKRAN','okran'],['TARVAK','tarvak'],['SARHUN','sarhun'],['PIRATES','pirates']],
+ cape:[['None',''],['Short','short'],['Long','on'],['Torn','torn'],['Fur','fur'],['Flame','flame'],['Starry','stars']],
+ bn:[['None',''],['Flag','flag'],['Swallowtail','swallow'],['Royal','royal']],
+ sym:[['★','star'],['⚔','swords'],['☾','moon'],['🐺','wolf'],['☠','skull'],['♛','crown'],['🔥','flame']],
+ aura:[['None',''],['Glow','glow'],['Sparks','sparks'],['Ring','ring'],['Rays','rays'],['Flames','flames'],['Storm','storm'],['Gold','gold']],
+ pet:[['None','']].concat(['wolf','snowleopard','raven','blackcat','boar','bear','fennec','scorpion','crab','parrot','fox','owl','dragon','unicorn'].map(p=>['img:'+p,p])),
+ ttl:[['None',''],['THE UNBREAKABLE','THE UNBREAKABLE'],['THE BRAVE','THE BRAVE'],['FIRST BLOOD','FIRST BLOOD'],['THE SILENT','THE SILENT'],['IRON WALL','IRON WALL']]
+};
+const TIER={short:'GUARDIAN',on:'GUARDIAN',torn:'LORD',fur:'LORD',flame:'LEGEND',stars:'LEGEND',flag:'GUARDIAN',swallow:'LORD',royal:'LEGEND',star:'GUARDIAN',swords:'GUARDIAN',moon:'GUARDIAN',wolf:'LORD',skull:'LORD',crown:'LEGEND',flame_s:'LEGEND',glow:'GUARDIAN',sparks:'GUARDIAN',ring:'LORD',rays:'LORD',flames:'LORD',storm:'LEGEND',gold:'LEGEND',
+ wolf:'GUARDIAN',raven:'GUARDIAN',blackcat:'LORD',parrot:'LORD',crab:'GUARDIAN',fox:'GUARDIAN',owl:'GUARDIAN',boar:'GUARDIAN',bear:'LORD',snowleopard:'LORD',fennec:'GUARDIAN',scorpion:'LORD',dragon:'LEGEND',unicorn:'LEGEND'};
+const BOLT='<svg viewBox="0 0 100 100"><path d="M22 8 L34 30 L26 32 L40 56" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" style="filter:drop-shadow(0 0 3px var(--aura))"/><path d="M80 14 L68 36 L76 38 L62 60" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" style="filter:drop-shadow(0 0 3px var(--aura))"/></svg>';
+const PUFF=[[0,-.08,-.3,1.1],[.05,-.12,-.55,1.5],[.1,-.1,-.8,1.9],[.15,-.16,-.68,1.7],[.2,-.08,-1.05,2.2],[.26,-.14,-.45,1.4],[.32,-.06,-1.25,2.4]];
+document.querySelectorAll('.fire').forEach(f=>f.innerHTML='<b></b>'+PUFF.map(([d,x,y,s])=>`<i style="--dl:${d}s;--tx:${x}em;--ty:${y}em;--s:${s}"></i>`).join(''));
+const RB=['#ff5e7e','#ffb13b','#ffe94d','#5be37a','#4fc3ff','#b37bff'];
+document.querySelectorAll('.magic').forEach(m=>{let h='<b></b>';for(let i=0;i<12;i++){const a=-Math.PI*(.15+.7*((i*7)%12)/11);h+=`<i style="--c:${RB[i%6]};--dl:${(i*.2).toFixed(2)}s;--tx:${(Math.cos(a)*.8).toFixed(2)}em;--ty:${(Math.sin(a)*.8).toFixed(2)}em"></i>`}m.innerHTML=h});
+const C='var(--cape)';
+const CAPE={
+ short:`<path d="M18 0 L82 0 L92 62 Q50 54 8 62 Z" fill="${C}" stroke="#0006" stroke-width="3"/>`,
+ on:`<path d="M18 0 L82 0 L100 112 Q50 98 0 112 Z" fill="${C}" stroke="#0006" stroke-width="3"/>`,
+ torn:`<path d="M18 0 L82 0 L100 106 L90 96 L82 112 L70 98 L58 113 L47 99 L36 111 L25 97 L13 109 L0 103 Z" fill="${C}" stroke="#0006" stroke-width="3"/><path d="M30 40 l8 10 M64 60 l-6 9" stroke="#0005" stroke-width="3"/>`,
+ fur:`<path d="M18 0 L82 0 L100 108 Q50 94 0 108 Z" fill="${C}" stroke="#0006" stroke-width="3"/><path d="M-2 106 q8 -10 14 -2 q8 -10 15 -2 q8 -9 15 -2 q8 -9 16 -1 q8 -9 15 -1 q8 -9 15 0 q6 -6 12 4 l0 10 q-50 -12 -102 0 Z" fill="#eee4cf" stroke="#0005" stroke-width="2.5"/>`,
+ flame:`<defs><linearGradient id="gF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0d05"/><stop offset=".55" stop-color="#c0300a"/><stop offset="1" stop-color="#ffb300"/></linearGradient></defs><path d="M18 0 L82 0 L100 104 Q50 92 0 104 Z" fill="url(#gF)" stroke="#0006" stroke-width="3"/>`+[4,20,36,52,68,84].map((x,i)=>`<path class="fl" d="M${x} 104 q6 -${14+i%3*6} 12 0 Z" fill="${i%2?'#ffd23f':'#ff7a00'}"/>`).join(''),
+ stars:`<defs><linearGradient id="gS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1030"/><stop offset="1" stop-color="#2a1a6e"/></linearGradient></defs><path d="M18 0 L82 0 L100 112 Q50 98 0 112 Z" fill="url(#gS)" stroke="#ffd23f" stroke-width="2.5"/>`+[[30,20],[60,14],[45,40],[22,62],[72,48],[56,72],[34,88],[80,86],[15,96],[64,98]].map(([x,y],i)=>`<circle class="tw" cx="${x}" cy="${y}" r="${i%3?1.6:2.6}" fill="#fff"/>`).join('')
+};
+const SYM={
+ star:'<polygon points="0,-11 3,-3 11,-3 5,2 7,10 0,5 -7,10 -5,2 -11,-3 -3,-3" fill="#fff"/>',
+ swords:'<g stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M-9 -10 L9 10 M9 -10 L-9 10"/><path d="M-11 6 l5 5 M11 6 l-5 5" stroke-width="3.2"/></g>',
+ moon:'<circle r="10" fill="#fff"/><circle cx="5" cy="-3" r="9" fill="var(--flagc)"/>',
+ wolf:'<path d="M-10 -10 L-5 -2 L5 -2 L10 -10 L10 2 L4 8 L0 11 L-4 8 L-10 2 Z" fill="#fff"/><circle cx="-4" cy="1" r="1.5" fill="var(--flagc)"/><circle cx="4" cy="1" r="1.5" fill="var(--flagc)"/>',
+ skull:'<circle cx="0" cy="-3" r="9" fill="#fff"/><rect x="-5" y="3" width="10" height="7" rx="2" fill="#fff"/><circle cx="-3.5" cy="-3" r="2.6" fill="var(--flagc)"/><circle cx="3.5" cy="-3" r="2.6" fill="var(--flagc)"/>',
+ crown:'<path d="M-11 7 L-11 -6 L-5 0 L0 -10 L5 0 L11 -6 L11 7 Z" fill="#ffd23f" stroke="#7a5a00" stroke-width="1.2"/>',
+ flame:'<path d="M0 -12 C8 -3 9 4 6 8 C4 11 -4 11 -6 8 C-9 4 -6 -2 -2 -5 C-2 0 0 2 2 1 C3 -3 1 -7 0 -12 Z" fill="#ffb300"/>'
+};
+function banner(el,b,s){if(!b){el.style.display='none';return}el.style.display='block';el.setAttribute('class','bn'+(b==='royal'?' gold':''));
+ const fc=b==='royal'?'#7a1020':'var(--cape)',tr=b==='royal'?'#ffd23f':'#0007';
+ const shape=b==='swallow'?'M0 0 H42 V62 L21 48 L0 62 Z':b==='royal'?'M0 0 H44 V58 Q22 72 0 58 Z':'M0 0 H40 V56 H0 Z';
+ el.innerHTML=`<line x1="132" y1="-6" x2="132" y2="110" stroke="#5a3a1a" stroke-width="5" stroke-linecap="round"/><circle cx="132" cy="-8" r="5" fill="#ffd23f"/>`+
+ `<g transform="translate(135,0)"><g class="flag"><path d="${shape}" fill="${fc}" stroke="${tr}" stroke-width="${b==='royal'?3:2.5}"/><g transform="translate(${b==='royal'?22:20},${b==='swallow'?22:26}) scale(1.15)" style="--flagc:${fc}">${SYM[s]||''}</g></g></g>`}
+function makeAura(el,a){let h='';const sp=(n)=>{for(let i=0;i<n;i++)h+=`<i class="a-sp" style="left:${12+i*76/(n-1)}%;--d:${1.6+(i%3)*.5}s;--dl:${(i*.37)%1.8}s"></i>`};
+ if(a==='glow')h='<i class="a-glow"></i>';
+ if(a==='sparks'){h='<i class="a-glow" style="opacity:.45"></i>';sp(9)}
+ if(a==='ring')h='<i class="a-glow" style="opacity:.5"></i><i class="a-ring"></i>';
+ if(a==='rays')h='<i class="a-rays"></i><i class="a-glow" style="opacity:.5"></i>';
+ if(a==='flames'){h='<i class="a-glow" style="opacity:.55"></i>';[[2,.9],[14,.7],[26,1],[60,.8],[72,.95],[84,.75]].forEach(([l,d],i)=>h+=`<i class="a-fl" style="left:${l}%;--d:${d*.35}s;--dl:${i*.11}s"></i>`)}
+ if(a==='storm'){h='<i class="a-glow"></i><i class="a-ring" style="inset:6%!important"></i>'+`<i class="a-bolt" style="--dl:0s">${BOLT}</i><i class="a-bolt" style="--dl:1.1s;transform:scaleX(-1) rotate(20deg)">${BOLT}</i>`}
+ if(a==='gold'){h='<i class="a-rays"></i><i class="a-glow"></i><i class="a-ring" style="inset:16%!important"></i>';sp(11)}
+ el.innerHTML=h}
+const cur={unit:'',nation:'varn',cape:new URLSearchParams(location.search).get('cape')||'on',bn:new URLSearchParams(location.search).get('bn')||'flag',sym:new URLSearchParams(location.search).get('sym')||'wolf',aura:location.hash.slice(1)||'gold',pet:new URLSearchParams(location.search).get('pet')||'unicorn',ttl:'THE UNBREAKABLE'};
+const NAMES={wolf:'Wolf',snowleopard:'Snow leopard',raven:'Raven',blackcat:'Black cat',boar:'Boar',bear:'Bear',fennec:'Fennec',scorpion:'Scorpion',crab:'Crab',parrot:'Parrot',fox:'Fox',owl:'Owl',dragon:'Dragon',unicorn:'Unicorn',star:'Star',swords:'Swords',moon:'Moon',wolfs:'Wolf',skull:'Skull',crown:'Crown',flame:'Flame'};
+const LAND={wolf:'Varn',snowleopard:'Varn',raven:'Okran',blackcat:'Okran',boar:'Tarvak',bear:'Tarvak',fennec:'Sarhun',scorpion:'Sarhun',crab:'Pirates',parrot:'Pirates'};
+const RANK={GUARDIAN:1,LORD:2,LEGEND:3},INFO={GUARDIAN:['scudo-guardian.png','$1.99'],LORD:['scudo-lord.png','$4.99'],LEGEND:['scudo-legend.png','$14.99']};
+const tierOf=(k,v)=>!v?null:TIER[k==='sym'?(v==='flame'?'flame_s':v==='wolf'?'s_wolf':v):v];
+TIER.s_wolf='LORD';TIER.wolf='GUARDIAN';
+function need(){let r='GUARDIAN';['pet','cape','bn','aura'].concat(cur.bn?['sym']:[]).forEach(k=>{const x=tierOf(k,cur[k]);if(x&&RANK[x]>RANK[r])r=x});return r}
+function apply(){
+ const n=cur.nation,sp=SPR(n,cur.unit);['img','mimg'].forEach(i=>$(i).src=sp);$('nt').textContent=n.toUpperCase();
+ R.setProperty('--armorOn',0);R.setProperty('--card',DARK[n]);R.setProperty('--glow',COL[n]);
+ R.setProperty('--cape',`color-mix(in srgb, ${COL[n]} 55%, #000)`);R.setProperty('--capeOn',cur.cape?1:0);
+ document.querySelectorAll('.hero svg.cape,.me svg.cape').forEach(s=>{s.innerHTML=CAPE[cur.cape]||'';s.classList.toggle('sway',cur.cape==='flame'||cur.cape==='stars')});
+ document.querySelectorAll('.hero svg.bn,.me svg.bn').forEach(s=>banner(s,cur.bn,cur.sym));
+ R.setProperty('--aura',cur.aura==='gold'?'#ffd23f':COL[n]);['aura','maura'].forEach(i=>makeAura($(i),cur.aura));
+ ['pet','mpet'].forEach(i=>{$(i).style.display=cur.pet?'block':'none';if(cur.pet)$(i).src='compagni/'+cur.pet+'.png'});
+ ['fire','mfire'].forEach(i=>$(i).style.display=cur.pet==='dragon'?'block':'none');
+ ['magic','mmagic'].forEach(i=>$(i).style.display=cur.pet==='unicorn'?'block':'none');
+ $('ttl').textContent=cur.ttl;
+ document.querySelectorAll('.dot').forEach(d=>d.src=SPR(n,''));
+ $('sU').textContent=n==='pirates'&&!cur.unit?'Deckhand':(UNAME[cur.unit]||'Footman');
+ document.querySelectorAll('.tiles').forEach(c=>c.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===cur[c.dataset.k])));
+ document.querySelectorAll('.tiles[data-k=sym] button').forEach(b=>b.style.opacity=cur.bn?1:.35);
+ document.querySelectorAll('.tiles[data-k=sym] svg circle.bg').forEach(c=>c.setAttribute('fill',cur.bn==='royal'?'#7a1020':'var(--cape)'));
+ const T=need(),[im,pr]=INFO[T],Nm=T[0]+T.slice(1).toLowerCase();
+ document.querySelectorAll('.tier').forEach(x=>x.classList.toggle('need',x.dataset.tier===T));
+ $('bimg').src=$('buyimg').src=im;$('btxt').textContent=T;$('buyb').textContent=`${T} · ${pr} / month`;$('buya').textContent='Become a '+Nm;
+ if(typeof me!=='undefined'&&me&&me.tier&&RANK[me.tier]>=RANK[T]){$('buysm').textContent='✓ Unlocked for you';$('buyb').textContent=`You are a ${me.tier[0]+me.tier.slice(1).toLowerCase()}`;$('buya').textContent='Save my soldier';$('buya').onclick=e=>{e.preventDefault();$('save').click()}}else{$('buysm').textContent='This soldier needs';$('buya').onclick=null}
+}
+function preview(k,v){
+ if(!v)return '<span class="none">∅</span>';
+ if(k==='pet')return `<img src="compagni/${v}.png" alt="">`;
+ if(k==='cape')return `<svg viewBox="-8 -6 116 124">${CAPE[v]}</svg>`;
+ if(k==='bn'){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');banner(s,v,'');s.setAttribute('viewBox','108 -16 80 84');s.removeAttribute('class');s.style.display='block';return s.outerHTML}
+ if(k==='sym')return `<svg viewBox="-16 -16 32 32"><circle class="bg" r="15" fill="var(--cape)"/><g style="--flagc:var(--cape)">${SYM[v]}</g></svg>`;
+ if(k==='aura'){const d=document.createElement('div');d.className='aura';makeAura(d,v);return d.outerHTML}
+ return '';
+}
+document.querySelectorAll('.tiles').forEach(c=>{const k=c.dataset.k;if(!OPT[k])return;OPT[k].forEach(([lab,v])=>{const b=document.createElement('button');b.dataset.v=v;const tr=tierOf(k,v);if(tr)b.dataset.t=tr;
+ let name=lab.startsWith('img:')?NAMES[v]:(k==='sym'?NAMES[v==='wolf'?'wolfs':v]:lab);if(!v)name='None';
+ const pv=(k==='ttl'||k==='nation')?'':`<div class="pv">${preview(k,v)}</div>`;
+ b.innerHTML=pv+`<span>${name}</span>`+(LAND[v]&&k==='pet'?`<small style="color:#7d889a;font-size:11px">${LAND[v]}</small>`:'');
+ if(k==='ttl'||k==='nation'){b.style.padding='14px 8px';b.style.fontSize='14px'}
+ b.onclick=()=>{cur[k]=v;apply()};c.appendChild(b)})});
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button,.pane').forEach(x=>x.classList.toggle('on',x.dataset.p===b.dataset.p))});
+$('rnd').onclick=()=>{const pick=a=>a[Math.floor(Math.random()*a.length)][1];['pet','cape','bn','sym','aura','ttl'].forEach(k=>cur[k]=pick(OPT[k].filter(o=>o[1]||k==='ttl')));apply()};
+const tab=new URLSearchParams(location.search).get('tab');if(tab)document.querySelector(`#tabs button[data-p=${tab}]`)?.click();
+let s=7;const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+for(let i=0;i<26;i++){const d=document.createElement('img');d.className='dot';d.style.left=(8+rnd()*84)+'%';d.style.top=(30+rnd()*62)+'%';$('dots').appendChild(d)}
+/* ---- soldier data from the live site (nation, unit, day) ---- */
+window.S2=window.S2||null;(()=>{const s=document.createElement('script');s.src=(location.protocol==='file:'?'https://officialworldofnexora.github.io/':'')+'s2.js?v='+Date.now();s.onload=()=>{if(me){who();apply()}};document.head.appendChild(s)})();
+function mySoldier(){return me&&window.S2?S2[me.u]||null:null}
+function fillStats(){const s=mySoldier();const tab=document.querySelector('#tabs button[data-p=nation]');
+ if(!s){tab.style.display='';$('sS').textContent='ALIVE';$('sD').textContent='D1';$('sA').textContent='93';return}
+ tab.style.display='none';if(document.querySelector('.pane.on')?.dataset.p==='nation')document.querySelector('#tabs button[data-p=pet]').click();
+ cur.nation=s.n.toLowerCase();cur.unit=s.u||'';$('nt').textContent=s.n;
+ $('sS').textContent=s.s==='alive'?'ALIVE':'FALLEN';$('sD').textContent='D'+(s.day||1);$('sA').textContent=Object.values(S2).filter(x=>x.n===s.n&&x.s==='alive').length-1}
+/* ---- accounts: Supabase (nome Instagram + password Nexora) ---- */
+const SB='https://vnzgkxcifvbznwwwuqwc.supabase.co',KEY='sb_publishable_pSoxkHmbFVyC_4C7DH8PHQ_lbn0K3KC',DOM='@players.crownofnexora.com';
+let me=JSON.parse(localStorage.nxMe||'null'),mode='login';
+const mail=u=>u.replace(/\./g,'-')+DOM;
+async function api(path,opt={},tok){const r=await fetch(SB+path,{...opt,headers:{apikey:KEY,'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{}),...(opt.headers||{})}});
+ const tx=await r.text();let j=null;try{j=tx?JSON.parse(tx):null}catch(e){}if(!r.ok)throw Object.assign(new Error((j&&(j.msg||j.message||j.error_description||j.error))||tx||r.status),{status:r.status,j});return j}
+function toast(s,bad){const e=$('toast');e.textContent=s;e.className='toast on'+(bad?' bad':'');clearTimeout(e._t);e._t=setTimeout(()=>e.className='toast',3200)}
+function myTier(){return me?me.tier:null}
+async function refresh(){if(!me)return;
+ if(Date.now()/1000>me.exp-60){try{const s=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:me.rt})});me.tok=s.access_token;me.rt=s.refresh_token;me.exp=s.expires_at}catch(e){me=null;localStorage.removeItem('nxMe');return}}
+ const s=await api('/rest/v1/subs?select=tier&ig=eq.'+encodeURIComponent(me.u));me.tier=s&&s[0]?s[0].tier:null;
+ const so=await api('/rest/v1/soldiers?select=look&ig=eq.'+encodeURIComponent(me.u));if(so&&so[0]){Object.assign(cur,so[0].look);apply()}
+ localStorage.nxMe=JSON.stringify(me)}
+function who(){const w=$('who');document.body.classList.toggle('logged',!!me);
+ if(!me){cur.unit='';fillStats();w.innerHTML='<button id="lin">Log in</button>';$('lin').onclick=()=>openL('login');$('cardname').textContent='@your_name';document.querySelector('.me .tag').textContent='@your_name';locks();return}
+ const T=myTier();w.innerHTML=`<div class="me2">${T?`<img src="${INFO[T][0]}" alt="">`:''}@${me.u} <small>${T||'NOT A SUPPORTER YET'}</small></div><button class="out" id="lout">Log out</button>`;
+ $('lout').onclick=()=>{me=null;localStorage.removeItem('nxMe');who()};$('cardname').textContent='@'+me.u;document.querySelector('.me .tag').textContent='@'+me.u;fillStats();locks();apply()}
+function locks(){const T=myTier();document.querySelectorAll('.tiles button').forEach(b=>b.classList.toggle('lock',!!(me&&b.dataset.t&&(!T||RANK[b.dataset.t]>RANK[T]))))}
+function openL(m){mode=m;$('lt').textContent=m==='login'?'Log in':'Create your account';$('lgo').textContent=m==='login'?'Log in':'Create account';
+ $('lp').textContent=m==='login'?'Find your soldier and dress him up.':'Use the Instagram name you joined Nexora with.';
+ $('lsw').innerHTML=m==='login'?'New here? <a id="lsa">Create your account</a>':'Already have one? <a id="lsa">Log in</a>';$('lsa').onclick=()=>openL(m==='login'?'signup':'login');
+ $('le').textContent='';$('mask').classList.add('on');$('lu').focus()}
+$('lx').onclick=()=>$('mask').classList.remove('on');
+$('lgo').onclick=async()=>{const u=$('lu').value.trim().replace(/^@/,'').toLowerCase(),w=$('lw').value;$('le').textContent='';
+ if(!/^[a-z0-9._]{2,30}$/.test(u))return $('le').textContent='Write your Instagram name, like mario_123';
+ if(w.length<6)return $('le').textContent='Password: at least 6 characters';
+ $('lgo').disabled=true;$('lgo').textContent='...';
+ try{let s;
+  if(mode==='signup'){s=await api('/auth/v1/signup',{method:'POST',body:JSON.stringify({email:mail(u),password:w})});if(!s.access_token)s=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:mail(u),password:w})})}
+  else s=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:mail(u),password:w})});
+  me={u,tok:s.access_token,rt:s.refresh_token,exp:s.expires_at,uid:s.user.id,tier:null};await refresh();
+  $('mask').classList.remove('on');who();apply();toast(window.S2&&!S2[u]?`We can't find @${u} in Nexora yet. Comment a nation under a reel to join!`:mode==='login'?`Welcome back, @${u}!`:`Account created. Welcome, @${u}!`,window.S2&&!S2[u])}
+ catch(e){const m=String(e.message||'');$('le').textContent=/already|registered|exists/i.test(m)?'This name already has an account. Log in instead.':/invalid login|credentials/i.test(m)?'Wrong name or password.':/confirm/i.test(m)?'Accounts are not open yet. Try again soon.':'Something went wrong: '+m}
+ $('lgo').disabled=false;$('lgo').textContent=mode==='login'?'Log in':'Create account'};
+$('save').onclick=async()=>{await refresh();who();const T=myTier();
+ if(!T)return toast('Become a Guardian on Ko-fi to save your soldier. Write your Instagram name in the Ko-fi message!',true);
+ const bad=['pet','cape','bn','aura'].concat(cur.bn?['sym']:[]).map(k=>[k,cur[k],tierOf(k,cur[k])]).find(x=>x[2]&&RANK[x[2]]>RANK[T]);
+ if(bad)return toast(`🔒 ${NAMES[bad[1]]||bad[1]} is ${bad[2]} only. Upgrade on Ko-fi to save it.`,true);
+ try{await api('/rest/v1/soldiers?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:me.uid,ig:me.u,look:{pet:cur.pet,cape:cur.cape,bn:cur.bn,sym:cur.sym,aura:cur.aura,ttl:cur.ttl}})},me.tok);
+  toast('✅ Saved! Your soldier is now on the map.')}catch(e){toast('Not saved: '+e.message,true)}};
+who();refresh().then(who);
+apply();
+</script></body></html>
