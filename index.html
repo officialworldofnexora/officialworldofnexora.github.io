@@ -28,6 +28,12 @@ main{max-width:760px;margin:0 auto;padding:10px 14px 50px}
 .search input:focus{border-color:var(--gold)}
 .search button{font:inherit;font-size:19px;font-weight:700;padding:0 20px;border-radius:16px;border:0;background:var(--gold);color:var(--ink);cursor:pointer}
 .result{display:none;margin-bottom:14px}
+.flip{perspective:1400px;width:fit-content;max-width:100%;margin:0 auto}.flb{min-width:0;width:0;min-width:100%}.flin{display:grid;position:relative;transition:transform .7s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}.flip.on .flin{transform:rotateY(180deg)}.flf,.flb{backface-visibility:hidden;-webkit-backface-visibility:hidden}.flf,.flb{grid-area:1/1}.flb{transform:rotateY(180deg)}
+.bk{height:100%;box-sizing:border-box;border-radius:26px;border:4px solid var(--gold);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 55%,#0b0e14),#0b0e14 75%);padding:18px 16px;color:#fff;display:flex;flex-direction:column;gap:8px;box-shadow:0 14px 40px #0008}
+.bk h4{margin:0;font-size:13px;letter-spacing:.2em;color:var(--gold)}.bk .bn{font-size:20px;font-weight:900}.bk .bg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.bk .st{background:#ffffff12;border:1px solid #ffffff22;border-radius:12px;padding:7px 6px;text-align:center}.bk .st b{display:block;font-size:24px;line-height:1.05}.bk .st span{font-size:11px;opacity:.8;text-transform:uppercase;letter-spacing:.06em}
+.bk .ft{margin-top:auto;font-size:11px;opacity:.65;text-align:center}.flipb{display:block;margin:14px auto 0;background:#1b2130;color:#fff;border:1px solid #ffffff2a;border-radius:12px;padding:9px 16px;font:inherit;font-weight:800;cursor:pointer}
+
 .result.plain{background:var(--card);border:4px solid var(--gold);border-radius:22px;padding:18px 20px}
 .fut{--c:#4f9dff;position:relative;width:280px;margin:4px auto 8px;aspect-ratio:280/400;border-radius:22px 22px 60px 60px/22px 22px 40px 40px;padding:4px;
  background:linear-gradient(160deg,#fff6c9,var(--gold) 30%,#b8860b 70%,#ffe680);box-shadow:0 10px 30px #000a,0 0 40px color-mix(in srgb,var(--c) 40%,transparent);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
@@ -303,6 +309,16 @@ const resetView=()=>{document.querySelectorAll('.sol.me').forEach(d=>d.classList
 $('zr').onclick=()=>{if(history.state&&history.state.u)history.back();else resetView()};
 addEventListener('popstate',e=>{if(!(e.state&&e.state.u))resetView()});
 // find your soldier
+const backHTML=(name,s)=>{const N=s.n,c=N==='PIRATES'?'#c0392b':COL[N],now=ST.day||1,end=s.s==='fell'?(s.d||now):now,j=s.day||1;
+ const nm=(NAME[N]||N),dn=x=>+String(x.d||'').replace(/\D/g,'')||0;
+ const wars=(window.NEWS||[]).filter(e=>e.k==='WAR'&&dn(e)>=j&&dn(e)<=end&&(e.n===N||(e.t+' '+e.x).toLowerCase().includes(nm.toLowerCase())));
+ const days=new Set(wars.map(dn)),S=Object.values(S2);
+ const foes=S.filter(x=>x.n!==N&&x.s==='fell'&&days.has(x.d)).length,lost=S.filter(x=>x.n===N&&x.s==='fell'&&x.d>=j&&x.d<=end).length;
+ const surv=Math.max(0,wars.length-(s.s==='fell'?1:0)),rank=Object.entries(ST.nations||{}).sort((a,b)=>(b[1].s||0)-(a[1].s||0)).findIndex(e=>e[0]===N)+1;
+ const st=(v,l)=>`<div class="st"><b>${v}</b><span>${l}</span></div>`;
+ return `<div class="bk" style="--c:${c}"><h4>SEASON 2 RECORD</h4><div class="bn">@${esc(name)}</div>
+ <div class="bg">${st(end-j+1,s.s==='fell'?'Days served':'Days at war')}${st('D'+j,'Joined')}${st(wars.length,'Battles fought')}${st(surv,'Battles survived')}${st(foes,'Enemies fallen')}${st(lost,'Allies lost')}${st('#'+rank,nm+' rank')}${st(s.s==='fell'?'👻':'⚔️',s.s==='fell'?'Fell D'+s.d:'Still standing')}</div>
+ <div class="ft">Battles = your nation's battles while you served · updated every day</div></div>`};
 const cardHTML=(name,s)=>{const SB=(window.SUBS||{})[name],r=rankOf(name,s),c=s.n==='PIRATES'?'#c0392b':COL[s.n],unit=r==='king'?(s.n==='PIRATES'?'Captain':'King'):(s.n==='PIRATES'&&!(s.u&&s.u!=='footman')?'Deckhand':(UNIT[s.u||'footman']||'Footman'));
  const rk=s.n==='PIRATES'&&r==='king'?['CPT','Captain']:RANK[r];
  const LK=(window.LOOKS||{})[name]||{};
@@ -324,7 +340,7 @@ mi.addEventListener('click',e=>{const u=e.target.dataset&&e.target.dataset.u;if(
 $('f').onsubmit=e=>{e.preventDefault();const name=$('q').value.trim().replace(/^@/,'').toLowerCase();const box=$('r');if(!name){box.style.display='none';return}
  document.querySelectorAll('.sol.me').forEach(d=>d.classList.remove('me'));document.querySelectorAll('.tag').forEach(t=>t.remove());
  const s=S2[name];const SB=(window.SUBS||{})[name];
- if(s){box.className='result';const lk=(window.LOOKS||{})[name];const custom=lk&&['pet','cape','bn','aura','ttl'].some(k=>lk[k]);box.innerHTML=(custom?`<iframe class="cardf" src="forge.html?view=${encodeURIComponent(name)}" title="Soldier card"></iframe>`:cardHTML(name,s))+'<a class="forgeb" href="forge.html">⚒️ Forge your soldier</a><button class="back" type="button">← Back to the map</button>';box.querySelector('.back').onclick=()=>$('zr').onclick();
+ if(s){box.className='result';const lk=(window.LOOKS||{})[name];const custom=lk&&['pet','cape','bn','aura','ttl'].some(k=>lk[k]);box.innerHTML='<div class="flip"><div class="flin"><div class="flf">'+(custom?`<iframe class="cardf" src="forge.html?view=${encodeURIComponent(name)}" title="Soldier card"></iframe>`:cardHTML(name,s))+'</div><div class="flb">'+backHTML(name,s)+'</div></div></div><button class="flipb" type="button">🔄 Season stats</button><a class="forgeb" href="forge.html">⚒️ Forge your soldier</a><button class="back" type="button">← Back to the map</button>';box.querySelector('.back').onclick=()=>$('zr').onclick();{const fb=box.querySelector('.flipb'),fl=box.querySelector('.flip');fb.onclick=()=>{fl.classList.toggle('on');fb.textContent=fl.classList.contains('on')?'🔄 Show card':'🔄 Season stats'}}
   if(!(history.state&&history.state.u===name))history.pushState({u:name},'','?u='+encodeURIComponent(name));
   const d=dots[name];if(d){d.classList.add('me');const t=document.createElement('div');t.className='tag';t.textContent='@'+name;t.style.left=d.style.left;t.style.top=d.style.top;mi.appendChild(t);flyTo(parseFloat(d.style.left)/100,parseFloat(d.style.top)/100)}}
  else{box.className='result plain';box.innerHTML=`<div class="who">@${esc(name)}</div><span class="badge none">NOT ENLISTED YET</span><div class="note">${ST.day?'Comment your nation under today\'s video to join the war.':'Season 2 has started. Comment a nation under our latest video to join.'}</div>`}
