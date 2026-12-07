@@ -1,6 +1,13 @@
 // newest first. d = date or "Day N", t = title, x = text
 // optional: n = nation (VARN OKRAN TARVAK SARHUN PIRATES) for colour + soldier, k = tag (SEASON WAR BUILD KING ALLIANCE FALLEN)
 window.NEWS=[
+ {d:"Day 7",k:"WAR",n:"PIRATES",t:"First raid of the war: the pirates hit Frosthelm",x:"30 pirates against 33 of Varn, a capital that fights double, with 5 royal guards: 30 vs 76. Varn holds."},
+ {d:"Day 7",k:"FALLEN",n:"PIRATES",t:"5 pirates fall at Frosthelm",x:"@alpatchenco, @remer4, @ag3nt_hiszpan, @ninetails2121, @nathanielarmstrong86."},
+ {d:"Day 7",k:"FALLEN",n:"VARN",t:"2 of Varn fall defending the capital",x:"@j801661, @itsme_newang19."},
+ {d:"Day 7",k:"BUILD",n:"VARN",t:"Varn builds a landing ship",x:"Trade with Okran: 2 Frostcrystal for 1 Amber + 1 Shadowstone."},
+ {d:"Day 7",k:"BUILD",n:"SARHUN",t:"Sarhun builds a frigate",x:"Commander: @yahya645702."},
+ {d:"Day 7",k:"BUILD",n:"TARVAK",t:"Tarvak: second mine and archers refused",x:"One mine per nation. Archers need a barracks first. Tarvak's offer to Sarhun (2 Corestone for 2 Amber) waits for an answer."},
+ {d:"Day 7",n:"PIRATES",t:"Islet 7 hides a riddle",x:"\"Where the wind climbs the green hills, something waits.\""},
  {d:"Day 6",k:"KING",n:"VARN",t:"Varn crowns @bw911k",x:"Commander: @itz_adi0278."},
  {d:"Day 6",k:"KING",n:"OKRAN",t:"Okran crowns @1_erfy",x:"Commander: @justshenanigans9."},
  {d:"Day 6",k:"KING",n:"TARVAK",t:"Tarvak crowns @masked_in_black",x:"Commander: @perdanalutfi_."},
