@@ -158,6 +158,16 @@ body.view{background:transparent}body.view .top,body.view h1,body.view .sub,body
 body.view .wrap{padding:0;max-width:none}body.view .grid{display:block}body.view .left{position:static}body.view .acts{justify-content:center}
 body.view .left{width:310px;margin:0 auto}body.ghost .pet{opacity:.75;filter:grayscale(.5) drop-shadow(0 0 8px #8fe3ff)}
 body.ghost .layer{filter:drop-shadow(0 0 10px #8fe3ffaa)}body.ghost .fut{filter:saturate(.7)}
+
+/* phone: card stays visible (small) while you pick, all tabs visible */
+@media(max-width:760px){
+ html,body{overflow-x:clip!important;overflow-y:visible!important}
+ .grid{display:block}.grid>*+*{margin-top:16px}
+ .left{position:sticky;top:0;z-index:30;background:linear-gradient(#0d1117 88%,#0d111700);margin:0 -16px;padding:6px 16px 8px}
+ .left .fut{transform:scale(.56);transform-origin:50% 0;margin-bottom:-185px}
+ .left .acts{margin-top:6px}.left .acts button{padding:7px 12px;font-size:14px}
+ .tabs{flex-wrap:wrap;justify-content:center;row-gap:4px}
+}
 </style></head><body><div class="wrap">
 <div class="top"><div class="logo">⚔ CROWN OF NEXORA</div><div class="who" id="who"></div></div>
 <h1>Forge your <em>soldier</em></h1>
