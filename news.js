@@ -1,6 +1,7 @@
 // newest first. d = date or "Day N", t = title, x = text
 // optional: n = nation (VARN OKRAN TARVAK SARHUN PIRATES) for colour + soldier, k = tag (SEASON WAR BUILD KING ALLIANCE FALLEN)
 window.NEWS=[
+ {d:"Day 8",k:"SEASON",t:"New rule: repairs",x:"A cracked wall, tower or battle build can be repaired for 2 resources. It counts as the build of the day. A collapsed one must be rebuilt at full price. Same rule for every nation."},
  {d:"Day 8",k:"WAR",t:"The Recruitment War begins",x:"Day 8 to Day 14: the nation that brings the most new soldiers wins a secret prize, revealed on Day 15. New soldiers must follow @crownofnexora and comment their nation."},
  {d:"Day 8",k:"SEASON",t:"15 new soldiers join the war",x:"Tarvak +12, Varn +2, Okran +1. 203 soldiers are now fighting."},
  {d:"Day 8",k:"BUILD",n:"VARN",t:"Varn builds a barracks at Frosthelm",x:"Archers and knights can be trained from tomorrow."},
