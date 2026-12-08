@@ -1,6 +1,14 @@
 // newest first. d = date or "Day N", t = title, x = text
 // optional: n = nation (VARN OKRAN TARVAK SARHUN PIRATES) for colour + soldier, k = tag (SEASON WAR BUILD KING ALLIANCE FALLEN)
 window.NEWS=[
+ {d:"Day 8",k:"WAR",t:"The Recruitment War begins",x:"Day 8 to Day 14: the nation that brings the most new soldiers wins a secret prize, revealed on Day 15. New soldiers must follow @crownofnexora and comment their nation."},
+ {d:"Day 8",k:"SEASON",t:"15 new soldiers join the war",x:"Tarvak +12, Varn +2, Okran +1. 203 soldiers are now fighting."},
+ {d:"Day 8",k:"BUILD",n:"VARN",t:"Varn builds a barracks at Frosthelm",x:"Archers and knights can be trained from tomorrow."},
+ {d:"Day 8",k:"BUILD",n:"OKRAN",t:"Okran builds a wall at Redcliff",x:"+50% defense for the town."},
+ {d:"Day 8",k:"BUILD",n:"TARVAK",t:"Tarvak builds a shipyard at Windridge",x:"Tarvak can now build ships. Trade with Sarhun done: 2 Corestone for 2 Amber."},
+ {d:"Day 8",k:"BUILD",n:"SARHUN",t:"Sarhun opens a market at Sunspire",x:"Sarhun can now trade with the merchants."},
+ {d:"Day 8",k:"ALLIANCE",t:"Two non-aggression pacts",x:"Varn and Sarhun. Tarvak and Sarhun."},
+ {d:"Day 8",n:"PIRATES",t:"The pirates land on a new islet",x:"Rocks and seagulls, nothing else. The crew names it Pirate Token."},
  {d:"Day 7",k:"WAR",n:"PIRATES",t:"First raid of the war: the pirates hit Frosthelm",x:"30 pirates against 33 of Varn, a capital that fights double, with 5 royal guards: 30 vs 76. Varn holds."},
  {d:"Day 7",k:"FALLEN",n:"PIRATES",t:"5 pirates fall at Frosthelm",x:"@alpatchenco, @remer4, @ag3nt_hiszpan, @ninetails2121, @nathanielarmstrong86."},
  {d:"Day 7",k:"FALLEN",n:"VARN",t:"2 of Varn fall defending the capital",x:"@j801661, @itsme_newang19."},
