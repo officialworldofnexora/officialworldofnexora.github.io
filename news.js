@@ -1,6 +1,14 @@
 // newest first. d = date or "Day N", t = title, x = text
 // optional: n = nation (VARN OKRAN TARVAK SARHUN PIRATES) for colour + soldier, k = tag (SEASON WAR BUILD KING ALLIANCE FALLEN)
 window.NEWS=[
+ {d:"Day 9",k:"WAR",t:"Recruitment War: only one counts",x:"7 new soldiers joined today, but only 1 follows @crownofnexora: joran_d_c for Varn. Varn 1, everyone else 0. No follow, no point."},
+ {d:"Day 9",k:"SEASON",t:"7 new soldiers join the war",x:"Tarvak +4, Varn +1, Okran +1, Pirates +1. 210 soldiers are now fighting."},
+ {d:"Day 9",k:"BUILD",n:"VARN",t:"Varn launches its first warship",x:"A frigate, and 10 archers trained at the barracks of Frosthelm."},
+ {d:"Day 9",k:"BUILD",n:"OKRAN",t:"Okran raises a Wizard Tower at Redcliff",x:"+25% in battle at Redcliff. Okran also trains 10 knights."},
+ {d:"Day 9",n:"VARN",t:"Varn's ship carries the deal with Sarhun",x:"2 Frostcrystal for 1 Amber + 1 Food, across the sea."},
+ {d:"Day 9",n:"OKRAN",t:"The Okran-Tarvak trade is stuck at sea",x:"Both kings agreed, but neither nation owns a ship. No ship, no sea trade. The trade waits until one of them has a ship."},
+ {d:"Day 9",k:"SEASON",t:"Food day: no famine",x:"Every army ate. Next meal: Day 12."},
+ {d:"Day 9",n:"SARHUN",t:"The merchants help Sarhun",x:"The smallest nation gets +1 Frostcrystal from the merchants."},
  {d:"Day 8",k:"SEASON",t:"New rule: repairs",x:"A cracked wall, tower or battle build can be repaired for 2 resources. It counts as the build of the day. A collapsed one must be rebuilt at full price. Same rule for every nation."},
  {d:"Day 8",k:"WAR",t:"The Recruitment War begins",x:"Day 8 to Day 14: the nation that brings the most new soldiers wins a secret prize, revealed on Day 15. New soldiers must follow @crownofnexora and comment their nation."},
  {d:"Day 8",k:"SEASON",t:"15 new soldiers join the war",x:"Tarvak +12, Varn +2, Okran +1. 203 soldiers are now fighting."},
