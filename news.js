@@ -1,6 +1,17 @@
 // newest first. d = date or "Day N", t = title, x = text
 // optional: n = nation (VARN OKRAN TARVAK SARHUN PIRATES) for colour + soldier, k = tag (SEASON WAR BUILD KING ALLIANCE FALLEN)
 window.NEWS=[
+ {d:"Day 10",k:"SEASON",t:"We missed 3 orders on Day 9",x:"Our mistake: three Day 9 orders were not read. They were played today: the pirate raid, Tarvak's barracks and the pirate exploration."},
+ {d:"Day 10",k:"WAR",n:"PIRATES",t:"The pirates raid Ironhoof",x:"20 pirates against 9 Tarvak soldiers behind a wall (13.5). The pirates win and steal 2 Corestone. Fallen: 2 pirates, 1 Tarvak."},
+ {d:"Day 10",k:"BUILD",n:"TARVAK",t:"Tarvak builds barracks at Windridge",x:"And trains its first 10 knights. @arsenic_wings_306 becomes the Hand of the King."},
+ {d:"Day 10",k:"BUILD",t:"Two frigates refused",x:"Varn and Tarvak both ordered a frigate, but neither had 2 Shadowstone."},
+ {d:"Day 10",n:"VARN",t:"Varn and Tarvak trade",x:"2 Frostcrystal for 2 Corestone. Varn also trains 10 more archers."},
+ {d:"Day 10",k:"BUILD",n:"OKRAN",t:"Okran builds a ship: the stuck trade sails",x:"The Okran-Tarvak trade (2 Shadowstone for 2 Corestone) is finally delivered. Okran also trains 10 knights."},
+ {d:"Day 10",n:"PIRATES",t:"A pirate ship anchors off Redcliff",x:"No deal has been written with Okran... yet."},
+ {d:"Day 10",n:"PIRATES",t:"Two empty islets",x:"Islet 4 becomes Bear Isle, and a rock below Pirate Token becomes Island (island). Nothing found on either."},
+ {d:"Day 10",k:"WAR",t:"Recruitment War",x:"Tarvak 3, Varn 1, Pirates 1, Okran 0, Sarhun 0. Only soldiers who follow @crownofnexora score."},
+ {d:"Day 10",k:"SEASON",t:"4 new soldiers",x:"Sarhun +3, Tarvak +1. 211 soldiers are now fighting."},
+ {d:"Day 10",k:"KING",n:"VARN",t:"The King of Varn speaks",x:"\"War shall be inevitable.\""},
  {d:"Day 9",k:"WAR",t:"Recruitment War: only one counts",x:"7 new soldiers joined today, but only 1 follows @crownofnexora: joran_d_c for Varn. Varn 1, everyone else 0. No follow, no point."},
  {d:"Day 9",k:"SEASON",t:"7 new soldiers join the war",x:"Tarvak +4, Varn +1, Okran +1, Pirates +1. 210 soldiers are now fighting."},
  {d:"Day 9",k:"BUILD",n:"VARN",t:"Varn launches its first warship",x:"A frigate, and 10 archers trained at the barracks of Frosthelm."},
