@@ -2,7 +2,7 @@
 // optional: n = nation (VARN OKRAN TARVAK SARHUN PIRATES) for colour + soldier, k = tag (SEASON WAR BUILD KING ALLIANCE FALLEN)
 window.NEWS=[
  {d:"Day 10",k:"SEASON",t:"We missed 3 orders on Day 9",x:"Our mistake: three Day 9 orders were not read. They were played today: the pirate raid, Tarvak's barracks and the pirate exploration."},
- {d:"Day 10",k:"WAR",n:"PIRATES",t:"The pirates raid Ironhoof",x:"20 pirates against 9 Tarvak soldiers behind a wall (13.5). The pirates win and steal 2 Corestone. Fallen: 2 pirates, 1 Tarvak."},
+ {d:"Day 10",k:"WAR",n:"PIRATES",t:"The pirates raid Ironhoof",x:"20 pirates against 9 Tarvak soldiers behind a wall (14). The pirates win and steal 2 Corestone. Fallen: 2 pirates, 1 Tarvak."},
  {d:"Day 10",k:"BUILD",n:"TARVAK",t:"Tarvak builds barracks at Windridge",x:"And trains its first 10 knights. @arsenic_wings_306 becomes the Hand of the King."},
  {d:"Day 10",k:"BUILD",t:"Two frigates refused",x:"Varn and Tarvak both ordered a frigate, but neither had 2 Shadowstone."},
  {d:"Day 10",n:"VARN",t:"Varn and Tarvak trade",x:"2 Frostcrystal for 2 Corestone. Varn also trains 10 more archers."},
