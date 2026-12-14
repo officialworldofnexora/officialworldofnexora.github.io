@@ -119,6 +119,10 @@ table{width:100%;border-collapse:collapse;font-size:17px}th,td{text-align:left;p
 .nat .nums{display:flex;gap:18px;margin-top:10px}
 .nat .nums div{font-size:13px;color:var(--mut);font-weight:600;letter-spacing:.5px}.nat .nums b{display:block;font-size:26px;color:#fff;line-height:1.1}
 .nat .bar{height:8px;border-radius:6px;background:#0007;margin-top:12px;overflow:hidden}.nat .bar i{display:block;height:100%;background:var(--c);border-radius:6px}
+.nat .store{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.nat .store span{display:flex;align-items:center;gap:3px;background:#0006;border-radius:10px;padding:2px 8px 2px 2px;font-weight:700;font-size:15px;color:#fff}
+.nat .store img{width:28px;height:28px;object-fit:contain}
+.nat .store span.z{opacity:.4}
 .nat .kg{margin-top:9px;font-size:14px;color:#dfe5ec}.nat .kg b{color:var(--gold)}
 .back{display:block;margin:2px auto 0;font:inherit;font-weight:700;font-size:17px;padding:10px 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer}
 .back:hover{border-color:var(--gold)}
@@ -228,7 +232,7 @@ body:has(#t-map.on) header{display:none}
 </main>
 <footer><span id="upd"></span> · All of this really happened · <b>@crownofnexora</b><br><a href="https://ko-fi.com/crownofnexora/tiers" target="_blank" rel="noopener">Ko-fi</a> · <a href="https://discord.gg/ER6C6yQes" target="_blank" rel="noopener">Discord</a> · <a href="?tab=support">Contacts</a></footer>
 
-<script src="s2.js?v=0912"></script><script src="spots.js?v=0912"></script><script src="news.js?v=0912"></script><script src="state.js?v=0912"></script><script src="subs.js?v=0912"></script><script src="islets.js?v=0812"></script>
+<script src="s2.js?v=1412"></script><script src="spots.js?v=1412"></script><script src="news.js?v=1412"></script><script src="state.js?v=1412"></script><script src="subs.js?v=1412"></script><script src="islets.js?v=1412"></script>
 <script>
 const S2=window.S2||{},SP=window.SPOTS||{},NEWS=window.NEWS||[],ST=window.STATE||{day:0,nations:{}};
 const COL={VARN:'#4f9dff',OKRAN:'#b06bff',TARVAK:'#43c463',SARHUN:'#ffa53d',PIRATES:'#222'};
@@ -357,6 +361,7 @@ $('t-news').innerHTML=NEWS.length?(()=>{const [h,...rest]=NEWS,hc=h.n?(h.n==='PI
   return `<div class="ni" style="--c:${c}">${n.n?`<img src="${nIcon(n.n)}" alt="">`:`<span class="em">${EMO[n.k]||'📜'}</span>`}<div><div class="d">${esc(n.d)}${n.k?`<span class="kt" style="--c:${KC[n.k]||'#ffd23f'}">${esc(n.k)}</span>`:''}</div><h3>${esc(n.t)}</h3><p>${esc(n.x)}</p></div></div>`}).join('')+'</div>':'')})():'<div class="empty">No news yet.</div>';
 // nations
 const INFO={VARN:['the frozen north','Frosthelm','Frostcrystal'],OKRAN:['the purple highlands','Scarhold','Shadowstone'],TARVAK:['the green plains of the west','Galehorn','Corestone'],SARHUN:['the burning desert','Sunspire','Amber'],PIRATES:['the open sea','Skull Cove','what they steal']};
+const RES=['frostcrystal','shadowstone','corestone','amber','food','blackpowder','starsalt'];
 const rows=Object.keys(NAME).map(n=>[n,ST.nations[n]||{s:0,t:0,king:''}]).sort((a,b)=>(a[0]==='PIRATES')-(b[0]==='PIRATES')||b[1].t-a[1].t||b[1].s-a[1].s);
 const tot=rows.reduce((a,[,v])=>a+(v.s||0),0)||1;
 $('t-nations').innerHTML=rows.map(([n,v],i)=>{const c=n==='PIRATES'?'#c0392b':COL[n],[land,cap,res]=INFO[n],pct=Math.round(100*(v.s||0)/tot);
@@ -364,7 +369,7 @@ $('t-nations').innerHTML=rows.map(([n,v],i)=>{const c=n==='PIRATES'?'#c0392b':CO
  return `<div class="nat" style="--c:${c}"><img class="pic" src="${n.toLowerCase()}-${v.king?(n==='PIRATES'?'captain':'king'):(n==='PIRATES'?'deckhand':'footman')}.png" alt=""><div class="rank">${n==='PIRATES'?'☠':'#'+(i+1)}</div>
   <h3>${NAME[n]}</h3><div class="land">${land} · capital ${cap} · ${res}</div>
   <div class="nums"><div><b>${v.s||0}</b>soldiers</div><div><b>${n==='PIRATES'?'🏴‍☠️':v.t}</b>${n==='PIRATES'?'Skull Cove':'towns'}</div><div><b>${pct}%</b>of all soldiers</div></div>
-  <div class="bar"><i style="width:${pct}%"></i></div><div class="kg">${king}</div></div>`}).join('')+`<div class="note" style="text-align:center">Nations are ranked by towns, then soldiers. The pirates hold no towns: they play their own game. Official count of the last video.</div>`;
+  <div class="bar"><i style="width:${pct}%"></i></div><div class="kg">${king}</div>${v.store?`<div class="store" title="Storehouse after the last video">${RES.map(r=>`<span class="${(v.store[r]||0)?'':'z'}"><img src="risorse/${r}.png" alt="${r}" title="${r[0].toUpperCase()+r.slice(1)}">${v.store[r]||0}</span>`).join('')}</div>`:''}</div>`}).join('')+`<div class="note" style="text-align:center">Nations are ranked by towns, then soldiers. The pirates hold no towns: they play their own game. Official count of the last video. Under each nation: its storehouse after the last video.</div>`;
 // fallen
 const fl=Object.entries(S2).filter(([u,s])=>s.s==='fell').sort((a,b)=>b[1].d-a[1].d);
 if($('t-fallen'))$('t-fallen').innerHTML=fl.length?'<div class="card"><table><tr><th>Soldier</th><th>Nation</th><th>Fell on</th></tr>'+fl.map(([u,s])=>`<tr><td>@${esc(u)}</td><td style="color:${COL[s.n]}">${NAME[s.n]||s.n}</td><td>Day ${esc(s.d)}</td></tr>`).join('')+'</table></div>':'<div class="empty">Nobody has fallen yet. The war begins on day 7.</div>';

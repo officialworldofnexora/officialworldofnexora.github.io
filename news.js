@@ -1,6 +1,12 @@
 // newest first. d = date or "Day N", t = title, x = text
 // optional: n = nation (VARN OKRAN TARVAK SARHUN PIRATES) for colour + soldier, k = tag (SEASON WAR BUILD KING ALLIANCE FALLEN)
 window.NEWS=[
+ {d:"Day 11",k:"WAR",n:"VARN",t:"Varn takes Windridge",x:"The first town conquered this season. 31 Varn soldiers landed from Rimeholt, with a frigate in support, against 10 Tarvak soldiers. Fallen: 3 Varn, 3 Tarvak. 7 survivors retreat to Galehorn."},
+ {d:"Day 11",n:"PIRATES",t:"Islet 7 is now Okran+pirates",x:"The crew went back to Islet 7 and opened the old scroll again: \"Where the wind climbs the green hills, something waits.\" Now the islet has a name. @itzz.aaysh is the new first mate."},
+ {d:"Day 11",k:"WAR",n:"PIRATES",t:"No raid on Ironhoof",x:"Tarvak was raided last time: a nation cannot be raided twice in a row. The pirates must choose another target."},
+ {d:"Day 11",k:"BUILD",n:"OKRAN",t:"A second Wizard Tower",x:"Okran raises a Wizard Tower in Rockmaw (+25% to its defenders). Okran and Varn trade: 1 Shadowstone and 1 Food for 2 Frostcrystal."},
+ {d:"Day 11",k:"BUILD",n:"VARN",t:"Powder mills in Frosthelm",x:"Varn builds powder mills (+1 Frostcrystal every 2 days) and trains 10 knights."},
+ {d:"Day 11",n:"SARHUN",t:"1 new soldier",x:"@v1haansawant joins Sarhun. 206 soldiers in the war. The merchants help Sarhun again (+1 Frostcrystal). Storehouses are now on the Nations page."},
  {d:"Day 10",k:"SEASON",t:"We missed 3 orders on Day 9",x:"Our mistake: three Day 9 orders were not read. They were played today: the pirate raid, Tarvak's barracks and the pirate exploration."},
  {d:"Day 10",k:"WAR",n:"PIRATES",t:"The pirates raid Ironhoof",x:"20 pirates against 9 Tarvak soldiers behind a wall (14). The pirates win and steal 2 Corestone. Fallen: 2 pirates, 1 Tarvak."},
  {d:"Day 10",k:"BUILD",n:"TARVAK",t:"Tarvak builds barracks at Windridge",x:"And trains its first 10 knights. @arsenic_wings_306 becomes the Hand of the King."},
