@@ -1,6 +1,11 @@
 // newest first. d = date or "Day N", t = title, x = text
 // optional: n = nation (VARN OKRAN TARVAK SARHUN PIRATES) for colour + soldier, k = tag (SEASON WAR BUILD KING ALLIANCE FALLEN)
 window.NEWS=[
+ {d:"Day 12",k:"WAR",n:"TARVAK",t:"Tarvak takes Windridge back",x:"Overnight 38 new soldiers joined Tarvak. 35 marched from Galehorn (strength 40) against 28 Varn soldiers with no wall. Fallen: 7 Tarvak, 8 Varn. 20 Varn survivors retreat to Rimeholt."},
+ {d:"Day 12",k:"WAR",n:"VARN",t:"Varn's attack on Ironhoof cancelled",x:"Varn ordered a land attack on Ironhoof from Frosthelm, but Frosthelm does not border Ironhoof. Half of Icewatch moved to Rimeholt. Varn trains 10 knights. The gun workshop was rejected: it is not a valid build."},
+ {d:"Day 12",k:"WAR",n:"OKRAN",t:"Okran pushed back from Starsalt Isle",x:"10 Okran knights (15, landing without a warship -25% = 11) against 20 guards. Fallen: 3 knights, 3 guards. 17 guards still hold the isle."},
+ {d:"Day 12",k:"ALLIANCE",n:"SARHUN",t:"Sarhun and Tarvak allied",x:"Both kings wrote it. New walls in Galehorn (Tarvak), Rockmaw (Okran) and Sunspire (Sarhun). Meal day: every nation feeds its army."},
+ {d:"Day 12",t:"Recruitment War: 2 days left",x:"+42 new soldiers, 230 in the war. None of Tarvak's 38 new soldiers follow @crownofnexora, so they don't score. Tarvak 3, Okran 3, Pirates 2, Varn 1, Sarhun 0."},
  {d:"Day 11",k:"WAR",n:"VARN",t:"Varn takes Windridge",x:"The first town conquered this season. 31 Varn soldiers landed from Rimeholt, with a frigate in support, against 10 Tarvak soldiers. Fallen: 3 Varn, 3 Tarvak. 7 survivors retreat to Galehorn."},
  {d:"Day 11",n:"PIRATES",t:"Islet 7 is now Okran+pirates",x:"The crew went back to Islet 7 and opened the old scroll again: \"Where the wind climbs the green hills, something waits.\" Now the islet has a name. @itzz.aaysh is the new first mate."},
  {d:"Day 11",k:"WAR",n:"PIRATES",t:"No raid on Ironhoof",x:"Tarvak was raided last time: a nation cannot be raided twice in a row. The pirates must choose another target."},
