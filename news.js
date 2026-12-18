@@ -1,6 +1,17 @@
 // newest first. d = date or "Day N", t = title, x = text
 // optional: n = nation (VARN OKRAN TARVAK SARHUN PIRATES) for colour + soldier, k = tag (SEASON WAR BUILD KING ALLIANCE FALLEN)
 window.NEWS=[
+ {d:"Day 15",k:"SEASON",t:"Age II begins: the Age of Siege",x:"Siege workshops (2 Shadowstone + 1 Corestone) and catapults (3 Shadowstone) that break walls. Crown Isle opens, guarded by 30 soldiers: whoever holds it writes one decree a day. Mist Isle opens too. Nobody knows what lives there."},
+ {d:"Day 15",k:"KING",n:"VARN",t:"Varn wins the Recruitment War",x:"Final score: Varn 9, Pirates 5, Okran 4, Tarvak 4, Sarhun 0. The secret prize: +1 Blackpowder. Varn turned it straight into arquebuses (+25% in the next battle), trained 10 archers and sent its frigate to patrol the Blackpowder waters."},
+ {d:"Day 15",k:"BUILD",n:"TARVAK",t:"Tarvak builds a siege ship",x:"A creative battle build in Ironhoof: +25% in its next battle. Tarvak also trains 10 knights."},
+ {d:"Day 15",k:"BUILD",n:"SARHUN",t:"Sarhun orders a wall it already has",x:"Sunspire has had a wall since day 12, so nothing was built and nothing was paid. Sarhun's new law, the draft, gives +1 soldier a day from day 16."},
+ {d:"Day 15",n:"PIRATES",t:"Pirate raid on Starsalt refused",x:"New captain itzz.aaysh. Islands can't be raided: an island is taken only with a landing (now written in the rules). The crew explored next to the Isle of Legends and found nothing new; their first islet is renamed Spikey Shore."},
+ {d:"Day 15",n:"OKRAN",t:"Okran grows",x:"3 Okran soldiers move from Rockmaw to Scarhold. +3 new soldiers and the first communism soldier in Scarhold. Meal day: every nation fed its army. 247 soldiers in the war."},
+ {d:"Day 14",k:"KING",n:"PIRATES",t:"The pirate captain steps down",x:"random_guy_named_sprout resigns: first mate itzz.aaysh is the new captain."},
+ {d:"Day 14",n:"OKRAN",t:"Okran becomes communist",x:"Okran's economic system: +1 soldier a day in Scarhold from day 15."},
+ {d:"Day 14",k:"BUILD",n:"VARN",t:"Varn walls Blackpowder Isle",x:"A wall on the island it took on day 13. Varn also trains 10 knights and moves an army. +11 new soldiers overnight, 8 of them for Varn."},
+ {d:"Day 13",k:"WAR",n:"VARN",t:"Varn takes Blackpowder Isle",x:"24 Varn soldiers landed from Rimeholt with a frigate escort against 20 neutral guards. Fallen: 5 Varn, 5 guards. Blackpowder now belongs to Varn: +1 Blackpowder every 2 days."},
+ {d:"Day 13",k:"BUILD",n:"TARVAK",t:"Tarvak launches a frigate",x:"A frigate built in Windridge patrols between Okran and Sarhun. 15 soldiers move from Windridge to Ironhoof, 10 knights trained, a spy sent to Frosthelm."},
  {d:"Day 12",k:"WAR",n:"TARVAK",t:"Tarvak takes Windridge back",x:"Overnight 38 new soldiers joined Tarvak. 35 marched from Galehorn (strength 40) against 28 Varn soldiers with no wall. Fallen: 7 Tarvak, 8 Varn. 20 Varn survivors retreat to Rimeholt."},
  {d:"Day 12",k:"WAR",n:"VARN",t:"Varn's attack on Ironhoof cancelled",x:"Varn ordered a land attack on Ironhoof from Frosthelm, but Frosthelm does not border Ironhoof. Half of Icewatch moved to Rimeholt. Varn trains 10 knights. The gun workshop was rejected: it is not a valid build."},
  {d:"Day 12",k:"WAR",n:"OKRAN",t:"Okran pushed back from Starsalt Isle",x:"10 Okran knights (15, landing without a warship -25% = 11) against 20 guards. Fallen: 3 knights, 3 guards. 17 guards still hold the isle."},
