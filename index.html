@@ -232,7 +232,7 @@ body:has(#t-map.on) header{display:none}
 </main>
 <footer><span id="upd"></span> · All of this really happened · <b>@crownofnexora</b><br><a href="https://ko-fi.com/crownofnexora/tiers" target="_blank" rel="noopener">Ko-fi</a> · <a href="https://discord.gg/ER6C6yQes" target="_blank" rel="noopener">Discord</a> · <a href="?tab=support">Contacts</a></footer>
 
-<script src="s2.js?v=1512"></script><script src="spots.js?v=1512"></script><script src="news.js?v=1512"></script><script src="state.js?v=1512"></script><script src="subs.js?v=1512"></script><script src="islets.js?v=1512"></script>
+<script src="s2.js?v=1916"></script><script src="spots.js?v=1916"></script><script src="news.js?v=1916"></script><script src="state.js?v=1916"></script><script src="subs.js?v=1916"></script><script src="islets.js?v=1916"></script>
 <script>
 const S2=window.S2||{},SP=window.SPOTS||{},NEWS=window.NEWS||[],ST=window.STATE||{day:0,nations:{}};
 const COL={VARN:'#4f9dff',OKRAN:'#b06bff',TARVAK:'#43c463',SARHUN:'#ffa53d',PIRATES:'#222'};
@@ -248,7 +248,7 @@ document.querySelectorAll('nav a[data-t]').forEach(a=>a.onclick=()=>{document.qu
 {const NC={VARN:'#4f9dff',OKRAN:'#b06bff',TARVAK:'#43c463',SARHUN:'#ffa53d',PIRATES:'#ff5a4a'};
  const all=Object.values(S2),alive=all.filter(s=>s.s==='alive');
  const up=(el,n)=>{let i=0;const k=setInterval(()=>{i+=Math.ceil(n/30);if(i>=n){i=n;clearInterval(k)}el.textContent=i},30)};
- up($('hs'),alive.length);up($('hf'),all.length-alive.length);$('hd').textContent=ST.day||'';
+ up($('hs'),Object.values(ST.nations||{}).reduce((q,n)=>q+(n.s||0),0)||alive.length);up($('hf'),all.length-alive.length);$('hd').textContent=ST.day||'';
  const N=Object.entries(ST.nations||{}).sort((a,b)=>b[1].s-a[1].s),tot=N.reduce((x,[,v])=>x+v.s,0);
  $('pow').innerHTML=N.map(([n,v],i)=>`<div class="pw" style="--c:${NC[n]}" data-n="${n}"><img src="${n==='PIRATES'?'pirates-captain':n.toLowerCase()+'-king'}.png" alt=""><b>${v.s}</b><span>${i===0?'👑 ':''}${n}</span><small>@${esc(v.king||'')}</small></div>`).join('');
  $('bar').innerHTML=N.map(([n,v])=>`<i style="--c:${NC[n]};flex:${v.s}" title="${n}"></i>`).join('');

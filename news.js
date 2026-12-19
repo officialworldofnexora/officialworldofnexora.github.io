@@ -1,6 +1,10 @@
 // newest first. d = date or "Day N", t = title, x = text
 // optional: n = nation (VARN OKRAN TARVAK SARHUN PIRATES) for colour + soldier, k = tag (SEASON WAR BUILD KING ALLIANCE FALLEN)
 window.NEWS=[
+ {d:"Day 16",k:"WAR",n:"TARVAK",t:"Tarvak's landing on Mist Isle cancelled",x:"35 soldiers were ready to face the monster, but Tarvak has no landing ship. A frigate and a siege ship carry no soldiers. Mist Isle is still free."},
+ {d:"Day 16",k:"BUILD",n:"OKRAN",t:"Okran builds the first siege workshop",x:"In Scarhold, for 2 Shadowstone + 1 Corestone. It unlocks catapults. Okran also moves soldiers between its towns."},
+ {d:"Day 16",k:"BUILD",n:"TARVAK",t:"Tarvak raises a wizard tower",x:"A creative battle build in Ironhoof: +25% in its next battle. Tarvak also trains 10 knights and becomes communist: +1 soldier a day from day 17."},
+ {d:"Day 16",k:"SEASON",t:"No orders from Varn, Sarhun and the Pirates",x:"Orders close at 12:00: the ones that came later count for day 17. +1 soldier for Okran (communism) and +1 for Sarhun (draft). 249 soldiers in the war."},
  {d:"Day 15",k:"SEASON",t:"Age II begins: the Age of Siege",x:"Siege workshops (2 Shadowstone + 1 Corestone) and catapults (3 Shadowstone) that break walls. Crown Isle opens, guarded by 30 soldiers: whoever holds it writes one decree a day. Mist Isle opens too. Nobody knows what lives there."},
  {d:"Day 15",k:"KING",n:"VARN",t:"Varn wins the Recruitment War",x:"Final score: Varn 9, Pirates 5, Okran 4, Tarvak 4, Sarhun 0. The secret prize: +1 Blackpowder. Varn turned it straight into arquebuses (+25% in the next battle), trained 10 archers and sent its frigate to patrol the Blackpowder waters."},
  {d:"Day 15",k:"BUILD",n:"TARVAK",t:"Tarvak builds a siege ship",x:"A creative battle build in Ironhoof: +25% in its next battle. Tarvak also trains 10 knights."},
