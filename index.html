@@ -100,7 +100,7 @@ main{max-width:760px;margin:0 auto;padding:10px 14px 50px}
 table{width:100%;border-collapse:collapse;font-size:17px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600;font-size:14px}
 .sw{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px}
 .hero{position:relative;border-radius:24px;overflow:hidden;border:3px solid var(--gold);margin:12px 0 22px;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;
- background:linear-gradient(180deg,#0e121700 0,#0e1217cc 55%,#0e1217 100%),url(map-s2-hd.jpg) center 35%/cover}
+ background:linear-gradient(180deg,#0e121700 0,#0e1217cc 55%,#0e1217 100%),url(map-s2-hd.jpg?v=2017) center 35%/cover}
 .hero .lbl{position:absolute;top:16px;left:16px;background:var(--red);color:#fff;font-weight:700;font-size:13px;letter-spacing:2px;padding:4px 10px;border-radius:8px}
 .hero .who{position:absolute;top:8px;right:14px;height:150px;filter:drop-shadow(0 6px 8px #000a)}
 .hero .d{color:var(--gold);font-weight:700}.hero h2{margin:4px 0 8px;font-size:30px;line-height:1.1}.hero p{margin:0;color:#dfe5ec;font-size:17px;line-height:1.45}
@@ -140,7 +140,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:18px}footer b{c
 body:has(#t-map.on) header{display:none}
 #tick{display:none}
 .hh{position:relative;margin:6px -14px 0;padding:46px 22px 34px;text-align:center;overflow:hidden;border-radius:0 0 34px 34px;isolation:isolate}
-.hh::before{content:'';position:absolute;inset:-30px;background:url(map-s2-hd.jpg) center 38%/cover;filter:blur(3px) saturate(1.2);transform:scale(1.08);z-index:-2;animation:drift 26s ease-in-out infinite alternate}
+.hh::before{content:'';position:absolute;inset:-30px;background:url(map-s2-hd.jpg?v=2017) center 38%/cover;filter:blur(3px) saturate(1.2);transform:scale(1.08);z-index:-2;animation:drift 26s ease-in-out infinite alternate}
 .hh::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,#0e121755,#0e1217dd 70%),linear-gradient(180deg,#0e121733,#0e1217 96%);z-index:-1}
 @keyframes drift{to{transform:scale(1.18) translate(-2%,2%)}}
 .lv{display:inline-flex;align-items:center;gap:8px;background:#0e1217cc;border:2px solid #ffffff22;backdrop-filter:blur(6px);padding:7px 14px;border-radius:99px;font-weight:700;font-size:14px;letter-spacing:1px}
@@ -196,7 +196,7 @@ body:has(#t-map.on) header{display:none}
 <div class="tick" id="tick"><div></div></div>
  <form class="search" id="f"><input id="q" placeholder="@yourname" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Check</button></form>
  <div class="result" id="r"></div>
- <div class="mapwrap" id="mw"><div class="mapin" id="mi"><img class="base" src="map-s2-hd.jpg" alt="The map of Nexora, Season 2" draggable="false"></div>
+ <div class="mapwrap" id="mw"><div class="mapin" id="mi"><img class="base" src="map-s2-hd.jpg?v=2017" alt="The map of Nexora, Season 2" draggable="false"></div>
   <div class="zoom"><button id="zi">+</button><button id="zo">−</button><button id="zr" title="Whole map">🗺</button></div></div>
  <div class="cap">Drag and zoom the map · every soldier is a real player · towns are secret (fog of war)</div>
  <div class="h3">📰 Latest from the front</div>
@@ -232,7 +232,7 @@ body:has(#t-map.on) header{display:none}
 </main>
 <footer><span id="upd"></span> · All of this really happened · <b>@crownofnexora</b><br><a href="https://ko-fi.com/crownofnexora/tiers" target="_blank" rel="noopener">Ko-fi</a> · <a href="https://discord.gg/ER6C6yQes" target="_blank" rel="noopener">Discord</a> · <a href="?tab=support">Contacts</a></footer>
 
-<script src="s2.js?v=1916"></script><script src="spots.js?v=1916"></script><script src="news.js?v=1916"></script><script src="state.js?v=1916"></script><script src="subs.js?v=1916"></script><script src="islets.js?v=1916"></script>
+<script src="s2.js?v=2017"></script><script src="spots.js?v=2017"></script><script src="news.js?v=2017"></script><script src="state.js?v=2017"></script><script src="subs.js?v=2017"></script><script src="islets.js?v=2017"></script>
 <script>
 const S2=window.S2||{},SP=window.SPOTS||{},NEWS=window.NEWS||[],ST=window.STATE||{day:0,nations:{}};
 const COL={VARN:'#4f9dff',OKRAN:'#b06bff',TARVAK:'#43c463',SARHUN:'#ffa53d',PIRATES:'#222'};

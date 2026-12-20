@@ -1,6 +1,11 @@
 // newest first. d = date or "Day N", t = title, x = text
 // optional: n = nation (VARN OKRAN TARVAK SARHUN PIRATES) for colour + soldier, k = tag (SEASON WAR BUILD KING ALLIANCE FALLEN)
 window.NEWS=[
+ {d:"Day 17",k:"WAR",n:"OKRAN",t:"Okran takes Starsalt by one point",x:"16 Okran knights (24, landing without a warship -25% = 18) against the 17 guards left from day 12. Fallen: 3 knights. Starsalt now belongs to Okran: +1 Starsalt every 2 days."},
+ {d:"Day 17",k:"BUILD",n:"OKRAN",t:"Okran builds the first catapult",x:"In Scarhold, for 3 Shadowstone. It breaks walls."},
+ {d:"Day 17",k:"BUILD",n:"VARN",t:"Varn becomes communist and arms its soldiers",x:"+1 soldier a day from day 18. Varn also buys 10 arquebuses (+25% in its next battle) and trains 10 archers. Its siege workshop was rejected: it costs 2 Shadowstone and Varn has none."},
+ {d:"Day 17",n:"PIRATES",t:"Pirate raid on Starsalt refused again",x:"Islands can't be raided: to take an island, order a LANDING. The crew explored the centre and found nothing new. Communism refused: the pirates have no capital. The war drum was refused: no payment was written."},
+ {d:"Day 17",k:"SEASON",t:"249 soldiers in the war",x:"+1 soldier each for Okran and Tarvak (communism) and Sarhun (draft). No orders from Tarvak. New soldiers from the comments will be added soon. Next meal day: day 18."},
  {d:"Day 16",k:"WAR",n:"TARVAK",t:"Tarvak's landing on Mist Isle cancelled",x:"35 soldiers were ready to face the monster, but Tarvak has no landing ship. A frigate and a siege ship carry no soldiers. Mist Isle is still free."},
  {d:"Day 16",k:"BUILD",n:"OKRAN",t:"Okran builds the first siege workshop",x:"In Scarhold, for 2 Shadowstone + 1 Corestone. It unlocks catapults. Okran also moves soldiers between its towns."},
  {d:"Day 16",k:"BUILD",n:"TARVAK",t:"Tarvak raises a wizard tower",x:"A creative battle build in Ironhoof: +25% in its next battle. Tarvak also trains 10 knights and becomes communist: +1 soldier a day from day 17."},
