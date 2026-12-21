@@ -1,7 +1,12 @@
 // newest first. d = date or "Day N", t = title, x = text
 // optional: n = nation (VARN OKRAN TARVAK SARHUN PIRATES) for colour + soldier, k = tag (SEASON WAR BUILD KING ALLIANCE FALLEN)
 window.NEWS=[
- {d:"Day 17",k:"WAR",n:"OKRAN",t:"Okran takes Starsalt by one point",x:"16 Okran knights (24, landing without a warship -25% = 18) against the 17 guards left from day 12. Fallen: 3 knights. Starsalt now belongs to Okran: +1 Starsalt every 2 days."},
+ {d:"Day 18",k:"WAR",n:"PIRATES",t:"Pirates raid Mirage",x:"25 pirates with weapons and armour (31) against 5 Sarhun archers (8). The pirates win and sail home with 2 Amber. Fallen (raid losses are halved): 1 pirate, jl_batag, and 1 archer, adam_cooper268."},
+ {d:"Day 18",n:"PIRATES",t:"A forgotten islet gets a name: Lil",x:"The crew explored islet 5, near Bear Isle. Nothing found, but the name stays on the map for the whole season."},
+ {d:"Day 18",k:"BUILD",n:"VARN",t:"Varn's frigate refused",x:"A frigate costs 2 Shadowstone + 1 Corestone and Varn has no Shadowstone. Varn buys 10 more arquebuses instead: weapons, +25% in its next battle, not new soldiers."},
+ {d:"Day 18",n:"OKRAN",t:"Starsalt pays for the first time",x:"Okran gets its first Starsalt. 1 Starsalt = the Starsalt rite: 10 fallen Okran soldiers come back to life."},
+ {d:"Day 18",k:"SEASON",t:"251 soldiers in the war",x:"Meal day: every nation fed its army, no famine. No orders from Okran, Tarvak or Sarhun. Next meal: day 21."},
+  {d:"Day 17",k:"WAR",n:"OKRAN",t:"Okran takes Starsalt by one point",x:"16 Okran knights (24, landing without a warship -25% = 18) against the 17 guards left from day 12. Fallen: 3 knights. Starsalt now belongs to Okran: +1 Starsalt every 2 days."},
  {d:"Day 17",k:"BUILD",n:"OKRAN",t:"Okran builds the first catapult",x:"In Scarhold, for 3 Shadowstone. It breaks walls."},
  {d:"Day 17",k:"BUILD",n:"VARN",t:"Varn becomes communist and arms its soldiers",x:"+1 soldier a day from day 18. Varn also buys 10 arquebuses (+25% in its next battle) and trains 10 archers. Its siege workshop was rejected: it costs 2 Shadowstone and Varn has none."},
  {d:"Day 17",n:"PIRATES",t:"Pirate raid on Starsalt refused again",x:"Islands can't be raided: to take an island, order a LANDING. The crew explored the centre and found nothing new. Communism refused: the pirates have no capital. The war drum was refused: no payment was written."},
