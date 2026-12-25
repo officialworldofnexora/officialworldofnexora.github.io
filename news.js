@@ -1,6 +1,11 @@
 // newest first. d = date or "Day N", t = title, x = text
 // optional: n = nation (VARN OKRAN TARVAK SARHUN PIRATES) for colour + soldier, k = tag (SEASON WAR BUILD KING ALLIANCE FALLEN)
 window.NEWS=[
+ {d:"Day 19",k:"SEASON",n:"OKRAN",t:"Two fallen soldiers come back to life",x:"Okran spends its Starsalt on the first Starsalt rite. Ten could return, two answered the call: noble_dog111 and z_rewarded, knights fallen on day 12, are back as footmen in Okran's capital."},
+ {d:"Day 19",n:"VARN",t:"Varn and Okran trade",x:"Varn gives 2 Frostcrystal and 1 Corestone, Okran gives 3 Shadowstone."},
+ {d:"Day 19",k:"BUILD",n:"OKRAN",t:"The wizard tower has to wait",x:"The Starsalt rite is Okran's build of the day, so the tower on Starsalt was not built. It needs a new order that says battle or income."},
+ {d:"Day 19",n:"PIRATES",t:"The pirates sharpen their blades",x:"3 Amber spent on weapons and armour. The crew also went back to the islet called Lil: nothing there. Communism refused again: the pirates have no capital."},
+ {d:"Day 19",k:"SEASON",t:"257 soldiers in the war",x:"No battle today. No orders from Tarvak or Sarhun. Next meal: day 21."},
  {d:"Day 18",k:"WAR",n:"PIRATES",t:"Pirates raid Mirage",x:"25 pirates with weapons and armour (31) against 5 Sarhun archers (8). The pirates win and sail home with 2 Amber. Fallen (raid losses are halved): 1 pirate, jl_batag, and 1 archer, adam_cooper268."},
  {d:"Day 18",n:"PIRATES",t:"A forgotten islet gets a name: Lil",x:"The crew explored islet 5, near Bear Isle. Nothing found, but the name stays on the map for the whole season."},
  {d:"Day 18",k:"BUILD",n:"VARN",t:"Varn's frigate refused",x:"A frigate costs 2 Shadowstone + 1 Corestone and Varn has no Shadowstone. Varn buys 10 more arquebuses instead: weapons, +25% in its next battle, not new soldiers."},
