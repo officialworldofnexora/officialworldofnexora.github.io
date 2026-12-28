@@ -1,6 +1,13 @@
 // newest first. d = date or "Day N", t = title, x = text
 // optional: n = nation (VARN OKRAN TARVAK SARHUN PIRATES) for colour + soldier, k = tag (SEASON WAR BUILD KING ALLIANCE FALLEN)
 window.NEWS=[
+ {d:"Day 20",k:"KING",n:"SARHUN",t:"The throne of Sarhun is empty",x:"Three days without orders from the king or the commander. New election: comment SARHUN KING under the Day 20 video. The most liked comment by 29 December, 12:00 CET, wears the crown. Only likes from Sarhun soldiers count."},
+ {d:"Day 20",k:"WAR",n:"PIRATES",t:"Pirates raid Rockmaw",x:"25 pirates with weapons (31) against 7 defenders behind a wall (11). The pirates win and sail home with 2 Shadowstone. Fallen (raid losses are halved): 1 pirate, princedevenzon, and 1 Okran soldier, blue_guy124."},
+ {d:"Day 20",k:"BUILD",n:"OKRAN",t:"Okran builds a wall on Starsalt",x:"Paid with 2 Frostcrystal and 1 Corestone. The island now has a wall."},
+ {d:"Day 20",n:"VARN",t:"Varn and Tarvak trade",x:"Varn gives 3 Frostcrystal, Tarvak gives 3 Corestone. Varn also buys weapons: +25% in its next battle."},
+ {d:"Day 20",k:"BUILD",n:"TARVAK",t:"Tarvak builds a landing ship",x:"3 Corestone for the ship, which can carry 40 soldiers. 10 new knights are trained too."},
+ {d:"Day 20",n:"PIRATES",t:"No frigate for the pirates",x:"A frigate costs 2 Shadowstone + 1 Corestone and the crew had no Shadowstone before the raid. The islet called Lil was searched again: nothing there."},
+ {d:"Day 20",k:"SEASON",t:"260 soldiers in the war",x:"The war is back after the Christmas break. Welcome to ciara_bunny_and_friends, new soldier of Okran. Next meal: day 21."},
  {d:"Day 19",k:"SEASON",n:"OKRAN",t:"Two fallen soldiers come back to life",x:"Okran spends its Starsalt on the first Starsalt rite. Ten could return, two answered the call: noble_dog111 and z_rewarded, knights fallen on day 12, are back as footmen in Okran's capital."},
  {d:"Day 19",n:"VARN",t:"Varn and Okran trade",x:"Varn gives 2 Frostcrystal and 1 Corestone, Okran gives 3 Shadowstone."},
  {d:"Day 19",k:"BUILD",n:"OKRAN",t:"The wizard tower has to wait",x:"The Starsalt rite is Okran's build of the day, so the tower on Starsalt was not built. It needs a new order that says battle or income."},
